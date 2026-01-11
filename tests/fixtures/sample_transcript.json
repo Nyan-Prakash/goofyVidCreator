@@ -1,0 +1,53 @@
+{
+  "segments": [
+    {
+      "text": "Everything is expensive now.",
+      "start": 0.0,
+      "end": 2.5,
+      "words": [
+        {"text": "Everything", "start": 0.0, "end": 0.6, "confidence": 0.95},
+        {"text": "is", "start": 0.6, "end": 0.8, "confidence": 0.98},
+        {"text": "expensive", "start": 0.8, "end": 1.5, "confidence": 0.92},
+        {"text": "now.", "start": 1.5, "end": 2.0, "confidence": 0.97}
+      ]
+    },
+    {
+      "text": "Groceries, gas, rent, it's all going up.",
+      "start": 2.5,
+      "end": 6.0,
+      "words": [
+        {"text": "Groceries,", "start": 2.5, "end": 3.2, "confidence": 0.94},
+        {"text": "gas,", "start": 3.2, "end": 3.6, "confidence": 0.96},
+        {"text": "rent,", "start": 3.6, "end": 4.0, "confidence": 0.95},
+        {"text": "it's", "start": 4.0, "end": 4.3, "confidence": 0.93},
+        {"text": "all", "start": 4.3, "end": 4.6, "confidence": 0.97},
+        {"text": "going", "start": 4.6, "end": 5.0, "confidence": 0.96},
+        {"text": "up.", "start": 5.0, "end": 5.5, "confidence": 0.98}
+      ]
+    },
+    {
+      "text": "But here's the thing.",
+      "start": 6.0,
+      "end": 8.0,
+      "words": [
+        {"text": "But", "start": 6.0, "end": 6.3, "confidence": 0.99},
+        {"text": "here's", "start": 6.3, "end": 6.8, "confidence": 0.94},
+        {"text": "the", "start": 6.8, "end": 7.0, "confidence": 0.99},
+        {"text": "thing.", "start": 7.0, "end": 7.5, "confidence": 0.96}
+      ]
+    },
+    {
+      "text": "Your salary probably isn't.",
+      "start": 8.0,
+      "end": 10.5,
+      "words": [
+        {"text": "Your", "start": 8.0, "end": 8.3, "confidence": 0.97},
+        {"text": "salary", "start": 8.3, "end": 8.9, "confidence": 0.95},
+        {"text": "probably", "start": 8.9, "end": 9.5, "confidence": 0.93},
+        {"text": "isn't.", "start": 9.5, "end": 10.0, "confidence": 0.91}
+      ]
+    }
+  ],
+  "duration": 10.5,
+  "language": "en"
+}

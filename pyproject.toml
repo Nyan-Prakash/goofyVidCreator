@@ -1,0 +1,86 @@
+[project]
+name = "vo2viz"
+version = "0.1.0"
+description = "VoiceOver to Visuals - Transform audio narration into time-aligned visual storyboards with YouTube video suggestions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "vo2viz contributors"}
+]
+keywords = ["video", "audio", "transcription", "youtube", "storyboard", "whisper"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "typer[all]>=0.12.0",
+    "pydantic>=2.5.0",
+    "openai-whisper>=20231117",
+    "whisper-timestamped>=1.14.0",
+    "google-api-python-client>=2.108.0",
+    "youtube-search-python>=1.6.0",
+    "textblob>=0.17.0",
+    "nltk>=3.8.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.7.0",
+    "diskcache>=5.6.0",
+    "torch>=2.0.0",
+    "yt-dlp>=2024.0.0",
+    "moviepy>=1.0.3",
+    "openai>=1.0.0",
+    # Audio analysis for comedic timing
+    "librosa>=0.10.0",
+    "pydub>=0.25.1",
+    # Visual analysis for clip quality
+    "opencv-python>=4.8.0",
+    "pytesseract>=0.3.10",
+    # Web scraping for meme database expansion
+    "beautifulsoup4>=4.12.0",
+    "requests>=2.31.0",
+    # Utilities
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+    "pre-commit>=3.6.0",
+]
+
+[project.scripts]
+vo2viz = "vo2viz.cli:app"
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W", "UP"]
+target-version = "py310"
+
+[tool.ruff.lint.isort]
+known-first-party = ["vo2viz"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=src/vo2viz --cov-report=term-missing"

@@ -1,0 +1,292 @@
+[
+  {
+    "start_time": 0.0,
+    "end_time": 1.5,
+    "text": "is a haven of many things.",
+    "beat_type": "setup",
+    "energy_level": "low",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Matrix code rain",
+      "clip_description": "Green digital rain falling, symbolizing the open-ended possibilities of the internet",
+      "ideal_moment": "continuous digital rain, no characters",
+      "why_it_fits": "It visually represents the vastness and depth of the internet."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Star Wars opening crawl",
+        "clip_description": "The iconic scrolling text from Star Wars movies",
+        "why_it_works": "It suggests a grand and vast universe, akin to the internet."
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Setting the scene for an expansive discussion.",
+    "transition_note": "Fade into internet content examples."
+  },
+  {
+    "start_time": 1.7,
+    "end_time": 4.3,
+    "text": "Meme videos, music videos, X videos.",
+    "beat_type": "emphasis",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Rick Astley Never Gonna Give You Up",
+      "clip_description": "The infamous Rickroll music video",
+      "ideal_moment": "Rick Astley singing in the white room",
+      "why_it_fits": "It's a classic meme video, representing internet culture."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Charlie bit my finger",
+        "clip_description": "Charlie bites his brother's finger",
+        "why_it_works": "It's one of the most iconic viral videos symbolizing meme culture."
+      },
+      {
+        "search_query": "Gangnam Style",
+        "clip_description": "PSY performing the famous dance",
+        "why_it_works": "It's an iconic music video that went viral."
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Highlighting the diversity and reach of internet content.",
+    "transition_note": "Quick cut to next segment about endless information."
+  },
+  {
+    "start_time": 4.5,
+    "end_time": 8.4,
+    "text": "The World Wide Web is a never-ending amount of information and media.",
+    "beat_type": "setup",
+    "energy_level": "low",
+    "suggested_visual_type": "stock_footage",
+    "primary_clip": {
+      "search_query": "unlimited power meme",
+      "clip_description": "Palpatine from Star Wars exclaiming 'Unlimited power!'",
+      "ideal_moment": "The moment he screams with lightning bolts",
+      "why_it_fits": "Represents the overwhelming and infinite nature of the web."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Carl Sagan cosmos",
+        "clip_description": "Carl Sagan talking about the universe",
+        "why_it_works": "Gives a sense of vastness and endless possibilities."
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Emphasizing the overwhelming scope of online content.",
+    "transition_note": "Zoom into social media as a key part of the web."
+  },
+  {
+    "start_time": 8.6,
+    "end_time": 10.3,
+    "text": "And the biggest part of it, social media,",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Zuckerberg congressional testimony",
+      "clip_description": "Mark Zuckerberg awkwardly drinking water",
+      "ideal_moment": "Zuckerberg sipping water with a robotic demeanor",
+      "why_it_fits": "Represents social media giants in a humorous light."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Facebook like button",
+        "clip_description": "The giant blue thumb from social media",
+        "why_it_works": "Symbolic of social media interaction."
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Introduce social media's dominance humorously.",
+    "transition_note": "Lead into how social media connects us."
+  },
+  {
+    "start_time": 10.4,
+    "end_time": 13.3,
+    "text": "is the way all of us can interact with each other no matter where we're from.",
+    "beat_type": "emphasis",
+    "energy_level": "low",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "worldwide handshake meme",
+      "clip_description": "People from different parts of the world shaking hands",
+      "ideal_moment": "The handshake solidifying connection across the globe",
+      "why_it_fits": "Visually represents global connection enabled by social media."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Kumbaya circle meme",
+        "clip_description": "People holding hands in harmony",
+        "why_it_works": "Symbolizes unity and connection."
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Emphasizes global reach of communication.",
+    "transition_note": "Segue into discussing trends."
+  },
+  {
+    "start_time": 13.5,
+    "end_time": 18.6,
+    "text": "And one of the most popular ways we interact online and relate with each other is with trends.",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Distracted boyfriend meme",
+      "clip_description": "Boyfriend distracted by another girl labeled as 'trends'",
+      "ideal_moment": "The moment he's caught looking",
+      "why_it_fits": "Perfect visualization of our obsession with trends."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Drake Hotline Bling",
+        "clip_description": "Drake rejecting one thing and accepting another",
+        "why_it_works": "Can symbolize the dismissiveness of old trends for new ones."
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Illustrates our fickle nature towards online trends.",
+    "transition_note": "Lead into the definition of internet trends."
+  },
+  {
+    "start_time": 18.8,
+    "end_time": 23.1,
+    "text": "When I Googled the definition of internet trends, it defines it as a post or an idea that is hyped or popular for a certain period of time.",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "confused math lady meme",
+      "clip_description": "Woman confused while math equations float around",
+      "ideal_moment": "Her looking bewildered as equations appear",
+      "why_it_fits": "Represents trying to understand the ephemeral nature of trends."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Galaxy brain meme",
+        "clip_description": "Expanding brain meme with ideas growing",
+        "why_it_works": "Symbolizes growing understanding or complexity."
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Humorously presents the complex nature of trends.",
+    "transition_note": "Contrast with personal definition of trends."
+  },
+  {
+    "start_time": 26.6,
+    "end_time": 30.4,
+    "text": "But I'd more describe it as people doing goofy shit just because it's fun and cool.",
+    "beat_type": "punchline",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Vine Thug Life compilation",
+      "clip_description": "People doing dramatic things set to the 'Thug Life' meme",
+      "ideal_moment": "Any moment with sunglasses and 'Deal with it' text",
+      "why_it_fits": "Encapsulates the 'doing it for fun' attitude of trends."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Harlem Shake videos",
+        "clip_description": "Groups of people suddenly dancing wildly",
+        "why_it_works": "Iconic example of people embracing trends for fun."
+      },
+      {
+        "search_query": "Bottle flip challenge",
+        "clip_description": "People successfully flipping bottles",
+        "why_it_works": "Represents the goofy and fun nature of trends."
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Punchy depiction of trends as silly yet entertaining.",
+    "transition_note": "Move to origins of trends."
+  },
+  {
+    "start_time": 30.5,
+    "end_time": 35.9,
+    "text": "The trend usually starting with someone random online doing a funny dance or making up a challenge or whatever really.",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "TikTok viral dance",
+      "clip_description": "TikTok user performing a viral dance",
+      "ideal_moment": "The start of a recognizable dance challenge",
+      "why_it_fits": "Reflects the organic creation of trends on platforms like TikTok."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Ice Bucket Challenge",
+        "clip_description": "Someone getting ice water dumped on them",
+        "why_it_works": "A classic example of a viral challenge."
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Shows the spontaneous nature of trend origins.",
+    "transition_note": "Segue into how trends gain popularity."
+  },
+  {
+    "start_time": 36.0,
+    "end_time": 40.4,
+    "text": "That person's video goes viral, then everybody who got a phone or camera start participating.",
+    "beat_type": "reaction_moment",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Charlie bit my finger reaction",
+      "clip_description": "People reacting to unexpected, viral content",
+      "ideal_moment": "The parents' laugh after the initial bite",
+      "why_it_fits": "Captures the contagious spread of viral content."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Double Rainbow reaction",
+        "clip_description": "The man in awe of a double rainbow",
+        "why_it_works": "Symbolizes the wonder of a viral moment."
+      },
+      {
+        "search_query": "David After Dentist",
+        "clip_description": "David's reaction after dental surgery",
+        "why_it_works": "An iconic example of viral reaction."
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Showcases the rapid spread of trends.",
+    "transition_note": "Lead into trend solidification in culture."
+  },
+  {
+    "start_time": 40.5,
+    "end_time": 43.7,
+    "text": "And the trend continues to grow and cement itself in pop culture.",
+    "beat_type": "emphasis",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Coffin dance meme Ghana",
+      "clip_description": "Pallbearers performing a choreographed dance with a coffin",
+      "ideal_moment": "The synchronized dance moment",
+      "why_it_fits": "Represents how trends become ingrained in culture."
+    },
+    "alternative_clips": [
+      {
+        "search_query": "This is fine dog fire",
+        "clip_description": "Dog sitting in a room on fire saying 'This is fine'",
+        "why_it_works": "A meme that has become a cultural staple."
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Illustrates the long-lasting impact of trends.",
+    "transition_note": "Conclude with the power of trends in culture."
+  }
+]

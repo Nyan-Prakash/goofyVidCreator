@@ -1,0 +1,557 @@
+[
+  {
+    "start_time": 0.0,
+    "end_time": 1.5,
+    "text": "is a haven of many things.",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Nyan Cat",
+      "clip_description": "a pixelated cat with a Pop-Tart body flying through space leaving a rainbow trail",
+      "ideal_moment": "at 0:05 when the rainbow starts",
+      "why_it_fits": "the colorful, whimsical nature captures the 'haven of many things' concept"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Double Rainbow",
+        "clip_description": "a man excitedly reacts to seeing a double rainbow",
+        "why_it_works": "expresses wonder and the vastness of content online"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "The whimsical nature of the clip contrasts with the serious tone of 'haven', highlighting the absurdity.",
+    "transition_note": "Show a rapid transition into various types of internet content."
+  },
+  {
+    "start_time": 1.7,
+    "end_time": 4.3,
+    "text": "Meme videos, music videos, X videos.",
+    "beat_type": "list",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Rick Astley Never Gonna Give You Up",
+      "clip_description": "Rick Astley dancing in the music video",
+      "ideal_moment": "at 0:34 when he starts dancing",
+      "why_it_fits": "represents the iconic meme and music video"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Harlem Shake original",
+        "clip_description": "people dancing wildly after the drop",
+        "why_it_works": "iconic meme video of spontaneous dance"
+      },
+      {
+        "search_query": "Gangnam Style",
+        "clip_description": "Psy performing the horse dance",
+        "why_it_works": "global meme and music phenomenon"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Rapid switching between iconic meme and music videos showcases internet culture.",
+    "transition_note": "Use fast cuts between each video type to emphasize variety."
+  },
+  {
+    "start_time": 4.5,
+    "end_time": 6.9,
+    "text": "The World Wide Web is a never-ending amount",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Doge Shiba Inu",
+      "clip_description": "the Shiba Inu dog with Comic Sans captions",
+      "ideal_moment": "at 0:10 when multiple captions appear",
+      "why_it_fits": "illustrates the overwhelming and diverse content available"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Confused Math Lady",
+        "clip_description": "a woman with mathematical equations floating around her",
+        "why_it_works": "conveys the complexity and vastness of the web"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "The meme's chaotic text reflects the never-ending stream of information.",
+    "transition_note": "Ease into the idea of vast information with slow zoom out."
+  },
+  {
+    "start_time": 6.9,
+    "end_time": 8.4,
+    "text": "of information and media.",
+    "beat_type": "emphasis",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Charlie Bit My Finger",
+      "clip_description": "a baby biting his brother's finger",
+      "ideal_moment": "at 0:15 when the older brother reacts",
+      "why_it_fits": "represents viral media and information in a humorous way"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Surprised Pikachu face",
+        "clip_description": "Pikachu with a surprised expression",
+        "why_it_works": "captures the 'unexpected' and viral nature of media"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "The unexpected reaction highlights the chaotic nature of viral media.",
+    "transition_note": "Transition into the next topic with a humorous twist."
+  },
+  {
+    "start_time": 8.6,
+    "end_time": 10.3,
+    "text": "And the biggest part of it, social media,",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Facebook Reactions",
+      "clip_description": "various reactions popping up on Facebook posts",
+      "ideal_moment": "at 0:10 when reactions flood the screen",
+      "why_it_fits": "captures the essence of social media interactions"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Twitter Retweet explosion",
+        "clip_description": "a rapid succession of retweets spreading",
+        "why_it_works": "demonstrates the viral nature of social media"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "The influx of reactions simulates the overwhelming nature of social media.",
+    "transition_note": "Segue into interactions with smooth continuation."
+  },
+  {
+    "start_time": 10.4,
+    "end_time": 12.4,
+    "text": "is the way all of us can interact with each other",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Epic Handshake meme",
+      "clip_description": "two hands doing an epic handshake",
+      "ideal_moment": "at 0:05 when hands meet",
+      "why_it_fits": "symbolizes unity and interaction"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Oprah You Get a Car",
+        "clip_description": "Oprah giving away cars to everyone in the audience",
+        "why_it_works": "illustrates the wide reach and sharing nature of social media"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Celebrates the positive connection social media can create.",
+    "transition_note": "Lead smoothly into global connectivity."
+  },
+  {
+    "start_time": 12.4,
+    "end_time": 13.3,
+    "text": "no matter where we from.",
+    "beat_type": "emphasis",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "World Map Zoom Out",
+      "clip_description": "a map zooming out to show the whole world",
+      "ideal_moment": "at 0:20 when the entire world view is visible",
+      "why_it_fits": "symbolizes global connectivity"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Earth from Space",
+        "clip_description": "a view of Earth from space",
+        "why_it_works": "represents worldwide connections"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Visually portrays the global reach of social media.",
+    "transition_note": "Transition to interaction via trends."
+  },
+  {
+    "start_time": 13.5,
+    "end_time": 16.1,
+    "text": "And one of the most popular ways we interact online",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "First Twitter Hashtag",
+      "clip_description": "the first recorded use of a hashtag on Twitter",
+      "ideal_moment": "at 0:10 when the hashtag appears",
+      "why_it_fits": "introduces the concept of trends online"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Instagram Influencer Post",
+        "clip_description": "an influencer posting a viral photo",
+        "why_it_works": "shows trendy interactions"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Sets up the significance of trends as a communication tool.",
+    "transition_note": "Introduce examples of trends."
+  },
+  {
+    "start_time": 16.2,
+    "end_time": 18.6,
+    "text": "and relate with each other is with trends.",
+    "beat_type": "emphasis",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Ice Bucket Challenge",
+      "clip_description": "people pouring ice water over themselves",
+      "ideal_moment": "at 0:20 when the ice water is poured",
+      "why_it_fits": "one of the most well-known internet trends"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Mannequin Challenge",
+        "clip_description": "people frozen in place while the camera moves",
+        "why_it_works": "another iconic internet trend"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Highlights how trends are a common and fun way to connect.",
+    "transition_note": "Highlight trends with rapid examples."
+  },
+  {
+    "start_time": 18.8,
+    "end_time": 20.9,
+    "text": "When I Googled the definition of internet trends,",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Google Search meme",
+      "clip_description": "a person typing a search query into Google",
+      "ideal_moment": "at 0:10 when the search results appear",
+      "why_it_fits": "illustrates the act of Googling"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Confused Travolta",
+        "clip_description": "John Travolta looking around confusedly",
+        "why_it_works": "adds humor to the mundane act of searching"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Sets up a seemingly formal action with a casual twist.",
+    "transition_note": "Move into the result of the search."
+  },
+  {
+    "start_time": 21.0,
+    "end_time": 23.1,
+    "text": "it defines it as a post or an idea",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Philosoraptor meme",
+      "clip_description": "a velociraptor pondering deeply",
+      "ideal_moment": "at 0:05 when the raptor is deep in thought",
+      "why_it_fits": "illustrates deep contemplation of definitions"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Galaxy Brain meme",
+        "clip_description": "the stages of a brain expanding",
+        "why_it_works": "shows evolving thoughts about trends"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Adds a humorous layer to the formal definition process.",
+    "transition_note": "Segue into what makes an idea popular."
+  },
+  {
+    "start_time": 23.1,
+    "end_time": 26.4,
+    "text": "that is hyped or popular for a certain period of time.",
+    "beat_type": "emphasis",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Vince McMahon Reaction",
+      "clip_description": "Vince McMahon reacting with increasing excitement",
+      "ideal_moment": "at 0:25 when he falls out of his chair",
+      "why_it_fits": "captures the peak excitement and hype of trends"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Surprised Pikachu",
+        "clip_description": "Pikachu with a surprised expression",
+        "why_it_works": "a classic reaction to unexpected popularity"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Exaggerates the excitement and temporary nature of trends.",
+    "transition_note": "Shift to a personal interpretation of trends."
+  },
+  {
+    "start_time": 26.6,
+    "end_time": 29.4,
+    "text": "But I'd more describe it as people doing goofy shit",
+    "beat_type": "punchline",
+    "energy_level": "explosive",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Harlem Shake original",
+      "clip_description": "people dancing wildly after the music drop",
+      "ideal_moment": "at 0:15 when the dancing is most chaotic",
+      "why_it_fits": "perfectly exemplifies goofy, fun internet trends"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Coffin Dance meme",
+        "clip_description": "pallbearers dancing while carrying a coffin",
+        "why_it_works": "another example of a fun, viral trend"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Contrasts formal definitions with chaotic fun.",
+    "transition_note": "Show the fun and random side of trends."
+  },
+  {
+    "start_time": 29.4,
+    "end_time": 30.4,
+    "text": "just because it's fun and cool.",
+    "beat_type": "emphasis",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Overly Excited Kid Meme",
+      "clip_description": "a kid getting overly excited and wide-eyed",
+      "ideal_moment": "at 0:08 when the excitement peaks",
+      "why_it_fits": "captures the essence of fun and cool trends"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Steve Ballmer Developers",
+        "clip_description": "Steve Ballmer shouting 'Developers!' enthusiastically",
+        "why_it_works": "emphasizes excitement and energy"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Emphasizes the joy and cool factor of participating in trends.",
+    "transition_note": "Segue into how trends start."
+  },
+  {
+    "start_time": 30.5,
+    "end_time": 33.1,
+    "text": "The trend usually starting with someone random online",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Charlie Bit My Finger",
+      "clip_description": "a baby biting his brother's finger",
+      "ideal_moment": "at 0:10 when the bite happens",
+      "why_it_fits": "shows how a random moment can spark a trend"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Sneezing Panda",
+        "clip_description": "a panda cub sneezing and startling its parent",
+        "why_it_works": "another random, spark moment"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Illustrates how seemingly unplanned moments begin trends.",
+    "transition_note": "Lead into examples of viral actions."
+  },
+  {
+    "start_time": 33.1,
+    "end_time": 35.1,
+    "text": "doing a funny dance or making up a challenge",
+    "beat_type": "emphasis",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Gangnam Style",
+      "clip_description": "Psy doing the iconic horse dance",
+      "ideal_moment": "at 0:45 when the chorus hits",
+      "why_it_fits": "epitome of funny dance turning into a viral challenge"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Mannequin Challenge",
+        "clip_description": "people frozen in place while the camera moves",
+        "why_it_works": "a perfect example of a viral dance challenge"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Shows iconic dance moments that turned into global phenomena.",
+    "transition_note": "Shift to the viral spread."
+  },
+  {
+    "start_time": 35.1,
+    "end_time": 35.9,
+    "text": "or whatever really.",
+    "beat_type": "emphasis",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Kombucha Girl",
+      "clip_description": "a girl reacting with mixed emotions to drinking kombucha",
+      "ideal_moment": "at 0:15 when her expression changes rapidly",
+      "why_it_fits": "captures the unpredictable and varied nature of trends"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Confused Nick Young",
+        "clip_description": "Nick Young looking confused with question marks",
+        "why_it_works": "illustrates uncertainty and randomness"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Highlights the random and unpredictable nature of viral content.",
+    "transition_note": "Transition to the viral impact."
+  },
+  {
+    "start_time": 36.0,
+    "end_time": 37.5,
+    "text": "That person's video goes viral,",
+    "beat_type": "emphasis",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Viral Explosion Animation",
+      "clip_description": "an explosion visually representing something going viral",
+      "ideal_moment": "at 0:05 when the explosion expands rapidly",
+      "why_it_fits": "symbolizes the viral spread of a video"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Phone Recording Crowd",
+        "clip_description": "a crowd of people all recording with phones",
+        "why_it_works": "demonstrates how viral videos capture attention"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Visually represents the rapid spread of viral content.",
+    "transition_note": "Move to mass participation."
+  },
+  {
+    "start_time": 37.6,
+    "end_time": 39.4,
+    "text": "then everybody who got a phone or camera",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Oprah You Get a Car",
+      "clip_description": "Oprah giving away cars to everyone in the audience",
+      "ideal_moment": "at 0:20 when the audience reacts",
+      "why_it_fits": "captures the widespread participation in trends"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Parkour The Office",
+        "clip_description": "The Office characters shouting 'Parkour!' as they jump around",
+        "why_it_works": "represents people jumping onto trends"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Highlights the universal nature of internet participation.",
+    "transition_note": "Lead to the growing impact."
+  },
+  {
+    "start_time": 39.4,
+    "end_time": 40.4,
+    "text": "start participating.",
+    "beat_type": "emphasis",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Epic Handshake meme",
+      "clip_description": "two hands doing an epic handshake",
+      "ideal_moment": "at 0:05 when hands meet",
+      "why_it_fits": "represents unity and participation in trends"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Gangnam Style Flash Mob",
+        "clip_description": "a large group of people doing the Gangnam Style dance",
+        "why_it_works": "shows mass participation in a meme"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Emphasizes collective involvement in viral activities.",
+    "transition_note": "Flow into the growth and cultural impact."
+  },
+  {
+    "start_time": 40.5,
+    "end_time": 42.1,
+    "text": "And the trend continues to grow",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Avalanche Rolling Snowball",
+      "clip_description": "a snowball growing larger as it rolls down a hill",
+      "ideal_moment": "at 0:12 when the snowball is massive",
+      "why_it_fits": "symbolizes the exponential growth of a trend"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Domino Effect",
+        "clip_description": "dominos falling in a chain reaction",
+        "why_it_works": "shows the sequential growth of trends"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Illustrates the snowballing effect of a viral trend.",
+    "transition_note": "Conclude with its impact on pop culture."
+  },
+  {
+    "start_time": 42.2,
+    "end_time": 43.7,
+    "text": "and cement itself in pop culture.",
+    "beat_type": "emphasis",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Thanos Snap",
+      "clip_description": "Thanos snapping his fingers",
+      "ideal_moment": "at 0:45 when the snap happens",
+      "why_it_fits": "symbolizes the impact and permanence of trends"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Leonardo DiCaprio Cheers",
+        "clip_description": "DiCaprio raising a glass in celebration",
+        "why_it_works": "celebrates the trend's status in culture"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Demonstrates the lasting impact and iconic nature of viral trends.",
+    "transition_note": "End with a dramatic or celebratory tone."
+  }
+]

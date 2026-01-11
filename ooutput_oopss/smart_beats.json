@@ -1,0 +1,252 @@
+[
+  {
+    "start_time": 0.0,
+    "end_time": 1.5,
+    "text": "is a haven of many things.",
+    "beat_type": "setup",
+    "energy_level": "low",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Willy Wonka meme factory",
+      "clip_description": "Willy Wonka with an inviting gesture, showcasing a 'haven' feel",
+      "ideal_moment": "at 0:05 when Willy Wonka opens doors to the factory",
+      "why_it_fits": "Willy Wonka's factory is a haven for candy, much like the web is a haven for content"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Matrix red pill blue pill",
+        "clip_description": "Morpheus offering the choice",
+        "why_it_works": "The web offers many paths and choices, depicted humorously by Morpheus"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Sets the stage for the vastness of internet content",
+    "transition_note": "builds into listing types of content"
+  },
+  {
+    "start_time": 1.7,
+    "end_time": 4.3,
+    "text": "Meme videos, music videos, X videos.",
+    "beat_type": "punchline",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Everything is awesome Lego movie",
+      "clip_description": "A chaotic scene of Lego characters celebrating",
+      "ideal_moment": "at 0:10 when everything is happening at once",
+      "why_it_fits": "Represents the chaotic variety of content available online"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Explosion of ideas meme",
+        "clip_description": "Images and ideas rapidly flashing",
+        "why_it_works": "Depicts the overwhelming flood of content on the internet"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Conveys the diversity and madness of online content",
+    "transition_note": "moves into discussing the web as a whole"
+  },
+  {
+    "start_time": 4.5,
+    "end_time": 8.4,
+    "text": "The World Wide Web is a never-ending amount of information and media.",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Galaxy brain meme",
+      "clip_description": "The expanding brain concept",
+      "ideal_moment": "at 0:07 when the brain keeps expanding",
+      "why_it_fits": "Visuals of expanding brains perfectly represent endless amounts of data"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Scrolling Matrix code",
+        "clip_description": "Code cascading down the screen",
+        "why_it_works": "Symbolizes the infinite data stream"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Illustrates the vastness of web content",
+    "transition_note": "prepares for diving into social media specifics"
+  },
+  {
+    "start_time": 8.6,
+    "end_time": 12.4,
+    "text": "And the biggest part of it, social media, is the way all of us can interact with each other no matter where we from.",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Oprah you get a car meme",
+      "clip_description": "Oprah giving away cars to everyone",
+      "ideal_moment": "at 0:08 spreading excitement to audience",
+      "why_it_fits": "Symbolizes the widespread reach and inclusivity of social media"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Facebook reactions explosion",
+        "clip_description": "Facebook like, love, wow reactions flying across the screen",
+        "why_it_works": "Depicts the interactive nature of social media"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Highlights the universality and connectivity of social media",
+    "transition_note": "leads into how trends function on these platforms"
+  },
+  {
+    "start_time": 13.5,
+    "end_time": 18.6,
+    "text": "And one of the most popular ways we interact online and relate with each other is with trends.",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Harlem Shake meme",
+      "clip_description": "People going wild in Harlem Shake videos",
+      "ideal_moment": "at 0:12 when everyone joins in",
+      "why_it_fits": "Harlem Shake became a cultural trend phenomenon"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Ice Bucket Challenge compilation",
+        "clip_description": "People dumping ice water on themselves",
+        "why_it_works": "Represents viral participation and trend setting"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Illustrates how trends bring people together online",
+    "transition_note": "sets up for explaining what internet trends are"
+  },
+  {
+    "start_time": 18.8,
+    "end_time": 26.4,
+    "text": "When I Googled the definition of internet trends, it defines it as a post or an idea that is hyped or popular for a certain period of time.",
+    "beat_type": "setup",
+    "energy_level": "low",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Confused Nick Young meme",
+      "clip_description": "Nick Young with question marks around his head",
+      "ideal_moment": "at 0:02 when he looks perplexed",
+      "why_it_fits": "Represents the initial confusion and curiosity about internet trends"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Inception spinning top",
+        "clip_description": "The spinning top causing doubt",
+        "why_it_works": "Highlights the ambiguity of what constitutes a trend"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Places humor in the complexity and fleeting nature of trends",
+    "transition_note": "prepares for a more personal definition of trends"
+  },
+  {
+    "start_time": 26.6,
+    "end_time": 30.4,
+    "text": "But I'd more describe it as people doing goofy shit just because it's fun and cool.",
+    "beat_type": "punchline",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Vine boom sound effect",
+      "clip_description": "Iconic Vine boom sound with goofy actions",
+      "ideal_moment": "at 0:05 with a comedic action boom",
+      "why_it_fits": "Captures the essence of silly internet behavior"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Fail Compilation 2016",
+        "clip_description": "Series of hilarious fails",
+        "why_it_works": "Highlights the ridiculousness of online antics"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Uses humor to define trends as silly and fun",
+    "transition_note": "leads into how trends start"
+  },
+  {
+    "start_time": 30.5,
+    "end_time": 35.9,
+    "text": "The trend usually starting with someone random online doing a funny dance or making up a challenge or whatever really.",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Gangnam Style dance",
+      "clip_description": "The iconic dance from Psy's music video",
+      "ideal_moment": "at 0:35 when Psy does the horse dance",
+      "why_it_fits": "Represents how viral dances start trends"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Floss dance backpack kid",
+        "clip_description": "The kid doing the floss dance",
+        "why_it_works": "Shows a simple dance going viral"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Depicts the randomness and viral nature of trend origins",
+    "transition_note": "moves into the viral spread of these trends"
+  },
+  {
+    "start_time": 36.0,
+    "end_time": 40.4,
+    "text": "That person's video goes viral, then everybody who got a phone or camera start participating.",
+    "beat_type": "reaction_moment",
+    "energy_level": "explosive",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Social media explosion",
+      "clip_description": "Phones recording, notifications blowing up",
+      "ideal_moment": "at 0:05 when everything explodes with activity",
+      "why_it_fits": "Visualizes viral spread perfectly"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Oprah you get a car again",
+        "clip_description": "Oprah going wild with giveaways",
+        "why_it_works": "Symbolizes everyone joining in the trend"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Emphasizes the snowball effect of going viral",
+    "transition_note": "leads into trend growth"
+  },
+  {
+    "start_time": 40.5,
+    "end_time": 43.7,
+    "text": "And the trend continues to grow and cement itself in pop culture.",
+    "beat_type": "emphasis",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Coffin dance meme Ghana",
+      "clip_description": "Pallbearers dancing with a coffin",
+      "ideal_moment": "at 0:15 when the dance starts",
+      "why_it_fits": "The meme itself has cemented its place in pop culture"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "We Are Number One meme",
+        "clip_description": "Robbie Rotten's catchy song",
+        "why_it_works": "Represents a trend solidifying in culture"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Illustrates how trends transition into cultural phenomena",
+    "transition_note": "finalizes the discussion on trends"
+  }
+]
