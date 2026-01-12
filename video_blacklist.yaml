@@ -5,6 +5,8 @@
 # Find video ID from URL: youtube.com/watch?v=VIDEO_ID
 blacklisted_video_ids:
   - pviYWzu0dzk  # Oprah "you get a car" - timing issues, overused
+  - 5KRQZPv_wXU  # Free Cars Oprah - different version, also bad timing
+  - KCVN-SuBBWM  # Matrix Raining Green Code Backdrop - background footage, not content
   # Add more video IDs here, one per line with a dash
   # Example:
   # - dQw4w9WgXcQ  # Rick Roll - overused
@@ -12,12 +14,54 @@ blacklisted_video_ids:
 # BLACKLISTED TITLE PATTERNS (case-insensitive substring matches)
 # Any video title containing these phrases will be blocked
 blacklisted_patterns:
+  # Overused/problematic clips
   - "oprah you get a car"
   - "oprah car giveaway"
-  # Add more patterns here
-  # Example:
-  # - "charlie bit my finger"  # Overused classic
-  # - "numa numa"  # Old meme
+  - "free cars oprah"
+  
+  # Background/aesthetic videos (NO CONTENT)
+  - "matrix code"
+  - "matrix rain"
+  - "raining code"
+  - "digital rain"
+  - "green code backdrop"
+  - "code background"
+  - "backdrop for obs"
+  
+  # SFX-only (audio memes with no visual)
+  - "sound effect"
+  - "sfx"
+  - "audio only"
+  - "bruh sound"
+  - "vine boom"
+  - "mlg sound"
+  - "emotional damage"
+  
+  # Stock/royalty-free (generic, boring)
+  - "no copyright"
+  - "royalty free"
+  - "free to use"
+  - "copyright free"
+  - "stock footage"
+  
+  # Loop/extended videos (not the actual clip)
+  - "10 hours"
+  - "1 hour loop"
+  - "12 hours"
+  - "24 hours"
+  - "extended"
+  
+  # Ambient/background
+  - "ambient"
+  - "relaxing"
+  - "study music"
+  - "lo-fi"
+  - "lofi"
+  - "asmr"
+  - "white noise"
+  - "rain sounds"
+  - "wallpaper"
+  - "screensaver"
 
 # HOW TO ADD TO BLACKLIST:
 # 1. Find the bad video in clip_selections.json

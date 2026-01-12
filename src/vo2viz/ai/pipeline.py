@@ -275,8 +275,58 @@ class IntelligentVideoPipeline:
                 for r in filtered_results
             ]
             
-            match_result = self.clip_matcher.find_best_clip(beat, results_for_ai)
+            # Pass beat duration so AI can select clips with enough content
+            required_duration = beat.end_time - beat.start_time
+            match_result = self.clip_matcher.find_best_clip(
+                beat, results_for_ai, required_duration=required_duration
+            )
             best_match = match_result.get("best_match", {})
+            confidence = best_match.get("confidence", 0.5)
+            
+            # LOW CONFIDENCE FALLBACK: If confidence is too low, try alternative clips
+            MIN_CONFIDENCE_THRESHOLD = 0.35
+            if confidence < MIN_CONFIDENCE_THRESHOLD and beat.alternative_clips:
+                console.print(
+                    f"[yellow]Low confidence ({confidence:.2f}) for '{beat.text[:40]}...', "
+                    f"trying alternative queries...[/yellow]"
+                )
+                
+                for alt_clip in beat.alternative_clips:
+                    alt_query = alt_clip.get("search_query", "")
+                    alt_results = self.youtube_client.search(query=alt_query, max_results=5)
+                    
+                    if alt_results:
+                        alt_filtered = [r for r in alt_results if r.duration_seconds < PREFERRED_DURATION]
+                        if not alt_filtered:
+                            alt_filtered = alt_results[:3]
+                        
+                        alt_results_for_ai = [
+                            {
+                                "video_id": r.video_id,
+                                "title": r.title,
+                                "channel": r.channel_name,
+                                "duration": r.duration_seconds,
+                                "view_count": r.view_count,
+                                "description": r.description[:500] if r.description else "",
+                            }
+                            for r in alt_filtered
+                        ]
+                        
+                        alt_match_result = self.clip_matcher.find_best_clip(
+                            beat, alt_results_for_ai, required_duration=required_duration
+                        )
+                        alt_best_match = alt_match_result.get("best_match", {})
+                        alt_confidence = alt_best_match.get("confidence", 0.0)
+                        
+                        if alt_confidence > confidence:
+                            console.print(
+                                f"[green]Found better match with alternative query "
+                                f"(confidence: {alt_confidence:.2f})[/green]"
+                            )
+                            best_match = alt_best_match
+                            confidence = alt_confidence
+                            filtered_results = alt_filtered
+                            break
             
             # Determine clip timestamps
             video_id = best_match.get("video_id", filtered_results[0].video_id)
@@ -295,6 +345,11 @@ class IntelligentVideoPipeline:
                 filtered_results[0]
             )
             
+            # Log warnings if any
+            if best_match.get("literal_match_warnings"):
+                for warning in best_match["literal_match_warnings"]:
+                    console.print(f"[yellow]{warning}[/yellow]")
+            
             return ClipSelection(
                 beat=beat,
                 video_id=video_id,
@@ -302,7 +357,7 @@ class IntelligentVideoPipeline:
                 video_url=f"https://www.youtube.com/watch?v={video_id}",
                 clip_start=clip_start,
                 clip_end=clip_end,
-                confidence=best_match.get("confidence", 0.5),
+                confidence=confidence,
                 fallback_options=[
                     {
                         "video_id": r.video_id,
@@ -364,8 +419,9 @@ class IntelligentVideoPipeline:
                 "primary_clip_query": sel.beat.primary_clip.get("search_query", ""),
                 "clip_description": sel.beat.primary_clip.get("clip_description", ""),
                 "why_it_fits": sel.beat.primary_clip.get("why_it_fits", ""),
+                "words": sel.beat.words if sel.beat.words else [],
             })
-        
+
         with open(path, "w") as f:
             json.dump(data, f, indent=2)
     

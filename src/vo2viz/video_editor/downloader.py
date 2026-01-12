@@ -2,12 +2,51 @@
 
 import hashlib
 import logging
+import os
 from pathlib import Path
 from typing import Any, Optional
 
 import yt_dlp
 
 logger = logging.getLogger(__name__)
+
+
+def _ytdlp_cookie_opts() -> dict[str, Any]:
+    """Build yt-dlp cookie options from environment variables.
+
+    Supports:
+    - YTDLP_COOKIES: Path to Netscape format cookie file
+    - YTDLP_COOKIEFILE: Alternative name for cookie file path
+    - YTDLP_COOKIES_FROM_BROWSER: Browser to extract cookies from (e.g., 'chrome', 'firefox', 'safari')
+
+    Returns:
+        Dictionary of cookie options for yt-dlp
+    """
+    opts: dict[str, Any] = {}
+    cookie_file = os.environ.get("YTDLP_COOKIES") or os.environ.get("YTDLP_COOKIEFILE")
+    cookies_from_browser = os.environ.get("YTDLP_COOKIES_FROM_BROWSER")
+
+    if cookies_from_browser:
+        parts = cookies_from_browser.split(":", 1)
+        opts["cookiesfrombrowser"] = tuple(parts)
+        logger.info(f"Using cookies from browser: {cookies_from_browser}")
+    elif cookie_file:
+        # Validate cookie file exists
+        cookie_path = Path(cookie_file).expanduser()
+        if not cookie_path.exists():
+            logger.warning(
+                f"Cookie file not found: {cookie_file}\n"
+                f"To fix: Export cookies from your browser and update YTDLP_COOKIES in .env\n"
+                f"Some videos may be inaccessible without cookies."
+            )
+        else:
+            opts["cookiefile"] = str(cookie_path)
+            logger.info(f"Using cookie file: {cookie_path}")
+    else:
+        # No cookies configured - this is fine for public videos
+        logger.debug("No cookies configured (set YTDLP_COOKIES in .env for restricted content)")
+
+    return opts
 
 
 class VideoDownloader:
@@ -54,6 +93,7 @@ class VideoDownloader:
             "quiet": True,
             "no_warnings": True,
             "extract_flat": False,
+            **_ytdlp_cookie_opts(),
         }
         
         try:
@@ -83,6 +123,7 @@ class VideoDownloader:
             "socket_timeout": 30,
             "retries": 3,
             "merge_output_format": "mp4",
+            **_ytdlp_cookie_opts(),
         }
 
         try:

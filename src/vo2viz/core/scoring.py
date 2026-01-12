@@ -54,7 +54,36 @@ def _calculate_relevance_score(
     penalty = 0.0
     for bad_kw in non_literal_keywords:
         if bad_kw in title_lower:
-            penalty += 0.20  # Heavy penalty for non-literal content
+            penalty += 0.25  # Heavy penalty for non-literal content
+    
+    # HEAVY PENALTY: Background/aesthetic content (Matrix code, abstract, etc.)
+    aesthetic_keywords = [
+        "backdrop", "background", "wallpaper", "screensaver",
+        "matrix code", "raining code", "digital rain", "code rain",
+        "ambient", "relaxing", "lo-fi", "lofi", "study music",
+        "asmr", "white noise", "rain sounds", "10 hours", "1 hour loop"
+    ]
+    for bad_kw in aesthetic_keywords:
+        if bad_kw in title_lower:
+            penalty += 0.50  # Very heavy penalty for aesthetic/background content
+    
+    # HEAVY PENALTY: SFX-only content (no visual)
+    sfx_keywords = [
+        "sound effect", "sfx", "audio only", "bruh sound",
+        "vine boom", "mlg sound", "emotional damage"
+    ]
+    for bad_kw in sfx_keywords:
+        if bad_kw in title_lower:
+            penalty += 0.50  # Very heavy penalty for SFX-only
+    
+    # HEAVY PENALTY: Royalty-free/stock content
+    stock_keywords = [
+        "no copyright", "royalty free", "free to use", "copyright free",
+        "stock footage", "free stock"
+    ]
+    for bad_kw in stock_keywords:
+        if bad_kw in title_lower:
+            penalty += 0.40  # Heavy penalty for generic stock
     
     # Weight title matches higher
     total_matches = title_matches * 2 + desc_matches
@@ -130,30 +159,47 @@ def _calculate_duration_fit_score(
 
     Prefers short, literal clips (10s-2min) over long compilations or full episodes.
     Memes are typically 10-60 seconds, so prioritize those.
+    
+    IDEAL: 10-60 seconds (the actual meme clip)
+    GOOD: 60-120 seconds (clean upload with minimal intro)
+    OK: 5-10 seconds or 2-5 minutes
+    BAD: Under 5 seconds (too short) or over 5 minutes (likely compilation)
     """
     duration = candidate.duration_seconds
     if duration <= 0:
         return 0.5  # Neutral if unknown
 
-    # OPTIMAL: 10-120 seconds (literal meme clips)
-    if 10 <= duration <= 120:
+    # OPTIMAL: 10-60 seconds (literal meme clips - this is where the gold is!)
+    if 10 <= duration <= 60:
         return 1.0
     
-    # GOOD: 5-10 seconds or 2-5 minutes
-    elif 5 <= duration < 10 or 120 < duration <= 300:
-        return 0.75
+    # VERY GOOD: 60-120 seconds (clean uploads, slightly longer memes)
+    elif 60 < duration <= 120:
+        return 0.90
     
-    # OK: Under 5 seconds (might be too short)
-    elif duration < 5:
+    # GOOD: 5-10 seconds (might be the actual clip but very short)
+    elif 5 <= duration < 10:
+        return 0.70
+    
+    # OK: 2-5 minutes (could be full video with some context)
+    elif 120 < duration <= 300:
         return 0.50
+    
+    # BAD: Under 5 seconds (might be too short to use)
+    elif duration < 5:
+        return 0.40
     
     # BAD: 5-10 minutes (likely compilation or full video)
     elif 300 < duration <= 600:
-        return 0.30
+        return 0.25
     
-    # VERY BAD: 10+ minutes (definitely compilation/episode)
+    # VERY BAD: 10-30 minutes (definitely compilation/episode)
+    elif 600 < duration <= 1800:
+        return 0.15
+    
+    # TERRIBLE: 30+ minutes or "10 hours" type videos
     else:
-        return 0.10
+        return 0.05  # Nearly eliminate these
 
 
 def _calculate_timestamp_bonus(candidate: VideoCandidate) -> float:

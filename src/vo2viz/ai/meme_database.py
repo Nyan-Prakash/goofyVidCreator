@@ -2,7 +2,6 @@
 Meme database - disabled to use AI-generated timestamps only.
 All clip selection and timestamp decisions are now handled by the AI in smart_segmenter.py.
 """
-
 from typing import Optional
 
 MEME_DATABASE = {}

@@ -9,8 +9,6 @@ Format:
 - Value: Dict with start_time, end_time, and description of what happens
 """
 
-from typing import Optional
-
 # Maps partial video title (lowercase) -> correct timestamp info
 KNOWN_MEME_TIMESTAMPS = {
     # === SURPRISED/SHOCKED ===

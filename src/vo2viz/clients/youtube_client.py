@@ -3,6 +3,7 @@
 import hashlib
 import json
 import logging
+import os
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -12,6 +13,45 @@ from vo2viz.models.config import YouTubeConfig
 from typing import Optional
 
 logger = logging.getLogger(__name__)
+
+
+def _ytdlp_cookie_opts() -> dict[str, object]:
+    """Build yt-dlp cookie options from environment variables.
+
+    Supports:
+    - YTDLP_COOKIES: Path to Netscape format cookie file
+    - YTDLP_COOKIEFILE: Alternative name for cookie file path
+    - YTDLP_COOKIES_FROM_BROWSER: Browser to extract cookies from (e.g., 'chrome', 'firefox', 'safari')
+
+    Returns:
+        Dictionary of cookie options for yt-dlp
+    """
+    opts: dict[str, object] = {}
+    cookie_file = os.environ.get("YTDLP_COOKIES") or os.environ.get("YTDLP_COOKIEFILE")
+    cookies_from_browser = os.environ.get("YTDLP_COOKIES_FROM_BROWSER")
+
+    if cookies_from_browser:
+        parts = cookies_from_browser.split(":", 1)
+        opts["cookiesfrombrowser"] = tuple(parts)
+        logger.info(f"Using cookies from browser: {cookies_from_browser}")
+    elif cookie_file:
+        # Validate cookie file exists
+        from pathlib import Path
+        cookie_path = Path(cookie_file).expanduser()
+        if not cookie_path.exists():
+            logger.warning(
+                f"Cookie file not found: {cookie_file}\n"
+                f"To fix: Export cookies from your browser and update YTDLP_COOKIES in .env\n"
+                f"Some videos may be inaccessible without cookies."
+            )
+        else:
+            opts["cookiefile"] = str(cookie_path)
+            logger.info(f"Using cookie file: {cookie_path}")
+    else:
+        # No cookies configured - this is fine for public videos
+        logger.debug("No cookies configured (set YTDLP_COOKIES in .env for restricted content)")
+
+    return opts
 
 
 class YouTubeQuotaExceededError(Exception):
@@ -122,6 +162,7 @@ class YouTubeClient:
             'no_warnings': True,
             'extract_flat': True,  # Don't download, just get metadata
             'ignoreerrors': True,
+            **_ytdlp_cookie_opts(),
         }
 
         search_url = f"ytsearch{max_results}:{query}"
@@ -227,6 +268,7 @@ class YouTubeClient:
             'no_warnings': True,
             'extract_flat': False,  # Get full metadata
             'ignoreerrors': True,
+            **_ytdlp_cookie_opts(),
         }
 
         for video_id in video_ids:

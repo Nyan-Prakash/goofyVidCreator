@@ -1,0 +1,352 @@
+[
+  {
+    "start_time": 0.1,
+    "end_time": 4.1,
+    "text": "You know I'm not the biggest fashionista. I don't really care too much about what I wear.",
+    "beat_type": "setup",
+    "energy_level": "low",
+    "suggested_visual_type": "reaction",
+    "primary_clip": {
+      "search_query": "Confused Nick Young meme",
+      "clip_description": "Nick Young with question marks appearing around his head",
+      "ideal_moment": "at 0:02 when question marks appear around Nick Young",
+      "why_it_fits": "Shows confusion about fashion, matching the narrator's indifference"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Michael Scott 'no idea' from The Office",
+        "clip_description": "Michael Scott shrugging with confusion",
+        "why_it_works": "Michael Scott's cluelessness aligns with the fashion indifference"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Sets up the narrator's fashion indifference humorously",
+    "transition_note": "Use a seamless cut to show the repetitive clothing habit"
+  },
+  {
+    "start_time": 4.2,
+    "end_time": 9.1,
+    "text": "I'd be wearing the same sweatpants and hoodie for 5 days in a row, maybe even for a week if I felt like it.",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "SpongeBob in same clothes for days",
+      "clip_description": "SpongeBob wearing the same outfit repeatedly",
+      "ideal_moment": "at 0:05 when SpongeBob appears in the same outfit",
+      "why_it_fits": "Literally matches the idea of wearing the same clothes repeatedly"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Groundhog Day repeat scenes",
+        "clip_description": "Scenes of Bill Murray experiencing the same day over and over",
+        "why_it_works": "Repeating days metaphor fits the clothing repetition nicely"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Emphasizes the routine nature of the narrator's clothing choices",
+    "transition_note": "Transition to personal hygiene justification"
+  },
+  {
+    "start_time": 9.1,
+    "end_time": 15.3,
+    "text": "Just because I can. I mean, that kinda means that I'm dirty, but if the clothes don't stink and have stains all over it, I'm wearing it.",
+    "beat_type": "reaction_moment",
+    "energy_level": "medium",
+    "suggested_visual_type": "reaction",
+    "primary_clip": {
+      "search_query": "This is fine dog in fire",
+      "clip_description": "Dog sitting calmly in a room on fire saying 'This is fine'",
+      "ideal_moment": "at 0:02 when the dog says 'This is fine'",
+      "why_it_fits": "Captures the ironic calmness despite potentially dirty clothes"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Walter White dirtiness realization Breaking Bad",
+        "clip_description": "Walter White realizing he's dirty",
+        "why_it_works": "Walter White's realization matches the narrator's awareness of potential dirtiness"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Highlights the narrator's carefree attitude about cleanliness",
+    "transition_note": "Lead into discussing unused clothing collection"
+  },
+  {
+    "start_time": 15.4,
+    "end_time": 19.4,
+    "text": "And I do got a pretty good sized clothing collection, but half the clothes I haven't even worn yet.",
+    "beat_type": "setup",
+    "energy_level": "low",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Drake with unopened clothes collection",
+      "clip_description": "Drake looking at a large, untouched clothing collection",
+      "ideal_moment": "at 0:10 when Drake stares at the clothes",
+      "why_it_fits": "Literal representation of having unworn clothing"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Hoarders show cluttered rooms",
+        "clip_description": "Rooms filled with unused items",
+        "why_it_works": "Visualizes the excess of unused clothing"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Sets up the comedic irony of owning clothes that are rarely used",
+    "transition_note": "Shift focus to the rationale for keeping new clothes unworn"
+  },
+  {
+    "start_time": 19.5,
+    "end_time": 22.5,
+    "text": "Cause I'm always telling myself, oh I'll wear that for a special occasion.",
+    "beat_type": "emphasis",
+    "energy_level": "medium",
+    "suggested_visual_type": "tv_moment",
+    "primary_clip": {
+      "search_query": "It's Always Sunny in Philadelphia 'special occasion'",
+      "clip_description": "Characters preparing for a 'special occasion' ironically",
+      "ideal_moment": "at 0:15 when the characters discuss a non-existent special occasion",
+      "why_it_fits": "Comically captures the procrastination of wearing new clothes"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Seinfeld 'saving for special' episode",
+        "clip_description": "Characters talking about saving something for a special occasion",
+        "why_it_works": "Resonates with the concept of keeping items unused"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Ironically emphasizes the perpetual waiting for a special moment",
+    "transition_note": "Prepare for the punchline about rarely leaving the house"
+  },
+  {
+    "start_time": 23.0,
+    "end_time": 27.5,
+    "text": "Bruh, I barely leave the house. What special occasion am I waiting for? My funeral?",
+    "beat_type": "punchline",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "coffin dance meme Ghana",
+      "clip_description": "Pallbearers dancing with a coffin",
+      "ideal_moment": "at 0:02 when the dancing starts",
+      "why_it_fits": "Dark humor that aligns with the 'waiting for my funeral' statement"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "The Office Michael Scott 'funeral'",
+        "clip_description": "Michael Scott joking about his own funeral",
+        "why_it_works": "Matches the comedic tone of funeral exaggeration"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Delivers an unexpected punchline using dark humor",
+    "transition_note": "Lead into potential decision to wear clothes casually"
+  },
+  {
+    "start_time": 27.7,
+    "end_time": 32.2,
+    "text": "I might just say screw it one day and wear my new clothes to McDonald's and be waiting in line all dripped out.",
+    "beat_type": "emphasis",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "SpongeBob dripped out meme",
+      "clip_description": "SpongeBob showing off a flashy outfit",
+      "ideal_moment": "at 0:05 when SpongeBob showcases the outfit",
+      "why_it_fits": "Illustrates looking fancy in an everyday setting"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Squidward being fancy",
+        "clip_description": "Squidward dressed in extravagant clothing",
+        "why_it_works": "Demonstrates the juxtaposition of fancy attire in mundane scenarios"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Highlights the absurdity of dressing up for fast food",
+    "transition_note": "Segue into the anticlimax of card decline"
+  },
+  {
+    "start_time": 32.8,
+    "end_time": 35.0,
+    "text": "Just for my car to get declined on my Happy Meal order.",
+    "beat_type": "punchline",
+    "energy_level": "high",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Vince McMahon falling out of chair",
+      "clip_description": "Vince McMahon dramatically falling over in shock",
+      "ideal_moment": "at 0:10 when he falls out of the chair",
+      "why_it_fits": "Emphasizes the shock and embarrassment of the card decline"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Epic fail facepalm",
+        "clip_description": "Person facepalming in frustration",
+        "why_it_works": "Captures the fail moment humorously"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Punchline delivery emphasizing the financial faux pas",
+    "transition_note": "Shift to daily clothing routine commentary"
+  },
+  {
+    "start_time": 35.2,
+    "end_time": 40.5,
+    "text": "But yeah, I basically wear the same clothes every day. Same underwear too. I'm looking like Youngboy down there.",
+    "beat_type": "punchline",
+    "energy_level": "medium",
+    "suggested_visual_type": "reaction",
+    "primary_clip": {
+      "search_query": "Laughing audience meme",
+      "clip_description": "Audience laughing out loud",
+      "ideal_moment": "at 0:03 when the laughter peaks",
+      "why_it_fits": "Captures the humor in owning the repetitive clothing habit"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Curb Your Enthusiasm theme",
+        "clip_description": "Larry David raising eyebrows humorously",
+        "why_it_works": "Matches the dry humor of the situation"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Adds levity to the self-deprecating humor",
+    "transition_note": "Segue into Youngboy reference explanation"
+  },
+  {
+    "start_time": 40.9,
+    "end_time": 42.4,
+    "text": "Get it? Cause he has AIDS.",
+    "beat_type": "reaction_moment",
+    "energy_level": "high",
+    "suggested_visual_type": "reaction",
+    "primary_clip": {
+      "search_query": "Michael Scott 'no God please no'",
+      "clip_description": "Michael Scott shouting 'No, God, please no!'",
+      "ideal_moment": "at 0:02 when he starts shouting",
+      "why_it_fits": "Captures the discomfort and horror of the joke"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Facepalm meme compilation",
+        "clip_description": "Various people facepalming",
+        "why_it_works": "Expresses the cringe and awkwardness of the statement"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Emphasizes the discomfort of the edgy joke",
+    "transition_note": "Shift to self-assessment of personal fashion versus celebrities"
+  },
+  {
+    "start_time": 42.4,
+    "end_time": 51.3,
+    "text": "But even though I'm wearing the same clothes every day, my drip is still better than the runway model's drip or just celebrity fashion in general.",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Stonks meme",
+      "clip_description": "The Stonks meme character appearing successful",
+      "ideal_moment": "at 0:02 when 'Stonks' text appears",
+      "why_it_fits": "Ironically praises the narrator's fashion 'success'"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Gordon Ramsay 'finally, some good food'",
+        "clip_description": "Gordon Ramsay praising something",
+        "why_it_works": "Aligns with the boastful comparison of personal style to celebrities"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Contrasts narrator's casual fashion with high fashion humorously",
+    "transition_note": "Segue into critique of celebrity fashion"
+  },
+  {
+    "start_time": 51.5,
+    "end_time": 54.4,
+    "text": "I don't know what it is with these people, but they're straight up dressing up like a",
+    "beat_type": "setup",
+    "energy_level": "medium",
+    "suggested_visual_type": "reaction",
+    "primary_clip": {
+      "search_query": "Confused John Travolta Pulp Fiction",
+      "clip_description": "John Travolta looking around confused",
+      "ideal_moment": "at 0:05 when he's looking around baffled",
+      "why_it_fits": "Highlights the confusion about celebrity fashion choices"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Confused math lady meme",
+        "clip_description": "Lady processing complex math equations",
+        "why_it_works": "Depicts confusion over bizarre fashion"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Sets up the audience for the absurdity of fashion critiques",
+    "transition_note": "Build anticipation for the upcoming punchline"
+  },
+  {
+    "start_time": 54.4,
+    "end_time": 55.2,
+    "text": "GOOFY GOOMA",
+    "beat_type": "punchline",
+    "energy_level": "explosive",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Goofy scream",
+      "clip_description": "Goofy making his iconic scream/laugh",
+      "ideal_moment": "at 0:03 when Goofy screams",
+      "why_it_fits": "Exaggeratedly underlines the ridiculousness of fashion choices"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "SpongeBob goofy goober dance",
+        "clip_description": "SpongeBob dancing as a Goofy Goober",
+        "why_it_works": "Exemplifies 'goofy' with animated humor"
+      }
+    ],
+    "needs_quick_cut": true,
+    "hold_duration": null,
+    "comedic_context": "Delivers a memorable punchline with a visual punch",
+    "transition_note": "Segue into commentary on fashion shows"
+  },
+  {
+    "start_time": 55.3,
+    "end_time": 59.0,
+    "text": "Like have you seen what these skeletons be wearing at the fashion shows?",
+    "beat_type": "reaction_moment",
+    "energy_level": "medium",
+    "suggested_visual_type": "meme_clip",
+    "primary_clip": {
+      "search_query": "Runway model skeleton meme",
+      "clip_description": "Runway models depicted as skeletons",
+      "ideal_moment": "at 0:02 when skeleton models appear",
+      "why_it_fits": "Literally shows models as 'skeletons', matching the commentary"
+    },
+    "alternative_clips": [
+      {
+        "search_query": "Skeleton dance meme",
+        "clip_description": "Animated skeletons dancing",
+        "why_it_works": "Adds humor to the skeletal fashion model critique"
+      }
+    ],
+    "needs_quick_cut": false,
+    "hold_duration": null,
+    "comedic_context": "Critiques fashion in a hyperbolic and humorous way",
+    "transition_note": "Prepare for the video conclusion or next segment"
+  }
+]
