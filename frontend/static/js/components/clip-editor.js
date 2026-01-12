@@ -16,6 +16,7 @@ class ClipEditor {
         this.videoDuration = 0;
         this.currentBeatIndex = 0;
         this.clip = null;
+        this.beatDuration = 0;  // Required beat duration
 
         // DOM elements
         this.inTimeEl = document.getElementById('in-time');
@@ -26,6 +27,9 @@ class ClipEditor {
         this.inHandleEl = document.getElementById('in-handle');
         this.outHandleEl = document.getElementById('out-handle');
         this.playheadEl = document.getElementById('playhead');
+        this.beatDurationEl = document.getElementById('beat-duration');
+        this.clipDurationDisplayEl = document.getElementById('clip-duration-display');
+        this.durationStatusEl = document.getElementById('duration-status');
 
         this._setupSlider();
         this._setupKeyboard();
@@ -34,11 +38,14 @@ class ClipEditor {
     /**
      * Load a clip for editing
      */
-    loadClip(clip, beatIndex) {
+    loadClip(clip, beatIndex, beatStart, beatEnd) {
         this.clip = clip;
         this.currentBeatIndex = beatIndex;
         this.clipStart = clip.clip_start;
         this.clipEnd = clip.clip_end;
+
+        // Calculate required beat duration
+        this.beatDuration = beatEnd - beatStart;
 
         // Load video
         const videoId = clip.video_id;
@@ -130,10 +137,23 @@ class ClipEditor {
     }
 
     _updateUI() {
+        const clipDuration = this.clipEnd - this.clipStart;
+
         // Update time displays
         this.inTimeEl.textContent = this._formatTime(this.clipStart);
         this.outTimeEl.textContent = this._formatTime(this.clipEnd);
-        this.durationEl.textContent = this._formatTime(this.clipEnd - this.clipStart);
+        this.durationEl.textContent = this._formatTime(clipDuration);
+
+        // Update beat duration display
+        if (this.beatDurationEl) {
+            this.beatDurationEl.textContent = this._formatTime(this.beatDuration);
+        }
+        if (this.clipDurationDisplayEl) {
+            this.clipDurationDisplayEl.textContent = this._formatTime(clipDuration);
+        }
+
+        // Validate clip duration against beat duration
+        this._updateDurationStatus(clipDuration);
 
         // Update slider
         if (this.videoDuration > 0) {
@@ -144,6 +164,41 @@ class ClipEditor {
             this.outHandleEl.style.left = `${outPercent}%`;
             this.rangeEl.style.left = `${inPercent}%`;
             this.rangeEl.style.width = `${outPercent - inPercent}%`;
+        }
+    }
+
+    _updateDurationStatus(clipDuration) {
+        if (!this.durationStatusEl || !this.clipDurationDisplayEl) return;
+
+        const diff = clipDuration - this.beatDuration;
+        const diffPercent = Math.abs((diff / this.beatDuration) * 100);
+
+        // Clear previous status
+        this.durationStatusEl.className = 'mt-2 text-sm px-2 py-1 rounded';
+        this.clipDurationDisplayEl.className = 'text-xl font-bold';
+
+        if (Math.abs(diff) < 0.1) {
+            // Perfect match (within 0.1s)
+            this.durationStatusEl.className += ' bg-green-900/50 text-green-400 border border-green-600';
+            this.durationStatusEl.textContent = '✓ Perfect! Matches beat duration';
+            this.clipDurationDisplayEl.className += ' text-green-400';
+        } else if (clipDuration < this.beatDuration) {
+            // Too short - CRITICAL ERROR
+            const shortage = this.beatDuration - clipDuration;
+            this.durationStatusEl.className += ' bg-red-900/50 text-red-400 border border-red-600';
+            this.durationStatusEl.textContent = `⚠️ TOO SHORT by ${this._formatTime(shortage)}! Will cause issues.`;
+            this.clipDurationDisplayEl.className += ' text-red-400';
+        } else if (diff < 2.0) {
+            // Slightly too long (< 2s over) - OK, will be trimmed
+            this.durationStatusEl.className += ' bg-yellow-900/50 text-yellow-400 border border-yellow-600';
+            this.durationStatusEl.textContent = `✓ OK - Will be trimmed to ${this._formatTime(this.beatDuration)}`;
+            this.clipDurationDisplayEl.className += ' text-yellow-400';
+        } else {
+            // Way too long (> 2s over) - Warning
+            const excess = diff;
+            this.durationStatusEl.className += ' bg-orange-900/50 text-orange-400 border border-orange-600';
+            this.durationStatusEl.textContent = `! ${this._formatTime(excess)} too long - first ${this._formatTime(this.beatDuration)} will be used`;
+            this.clipDurationDisplayEl.className += ' text-orange-400';
         }
     }
 

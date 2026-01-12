@@ -14,6 +14,11 @@ from typing import Optional
 from dataclasses import dataclass, asdict
 from types import SimpleNamespace
 
+# Load environment variables from .env file
+from dotenv import load_dotenv
+env_path = Path(__file__).parent.parent / ".env"
+load_dotenv(env_path)
+
 from fastapi import FastAPI, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -462,6 +467,8 @@ async def render_video(project_id: str):
                 beat = SimpleNamespace(
                     start_time=sel["beat_start"],
                     end_time=sel["beat_end"],
+                    text=sel.get("beat_text", ""),
+                    words=sel.get("words"),
                 )
 
                 clips.append({

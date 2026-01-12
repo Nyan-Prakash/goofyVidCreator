@@ -308,8 +308,12 @@ class App {
         document.getElementById('why-it-fits').textContent = clip.why_it_fits || '';
         document.getElementById('search-query').textContent = clip.primary_clip_query || '';
 
-        // Load into editor
-        this.clipEditor.loadClip(clip, index);
+        // Get beat start/end times (with fallback for old data)
+        const beatStart = clip.beat_start ?? 0;
+        const beatEnd = clip.beat_end ?? (clip.clip_end - clip.clip_start);
+
+        // Load into editor with beat timing info
+        this.clipEditor.loadClip(clip, index, beatStart, beatEnd);
         this.beatTimeline.setCurrentIndex(index);
     }
 
