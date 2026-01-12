@@ -9,6 +9,7 @@ from pathlib import Path
 
 from vo2viz.models.candidate import VideoCandidate
 from vo2viz.models.config import YouTubeConfig
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +22,7 @@ class YouTubeQuotaExceededError(Exception):
 class YouTubeClient:
     """YouTube client using yt-dlp for searching."""
 
-    def __init__(self, config: YouTubeConfig, cache_dir: Path | None = None):
+    def __init__(self, config: YouTubeConfig, cache_dir: Optional[Path] = None):
         """Initialize the YouTube client.
 
         Args:
@@ -44,13 +45,13 @@ class YouTubeClient:
         key_str = f"{query}:{max_results}"
         return hashlib.sha256(key_str.encode()).hexdigest()[:16]
 
-    def _get_cache_path(self, cache_key: str) -> Path | None:
+    def _get_cache_path(self, cache_key: str) -> Optional[Path]:
         """Get cache file path."""
         if not self.cache_dir:
             return None
         return self.cache_dir / f"yt_search_{cache_key}.json"
 
-    def _load_from_cache(self, cache_key: str) -> list[VideoCandidate] | None:
+    def _load_from_cache(self, cache_key: str) -> Optional[list[VideoCandidate]]:
         """Load results from cache if valid."""
         cache_path = self._get_cache_path(cache_key)
         if not cache_path or not cache_path.exists():
@@ -188,7 +189,7 @@ class YouTubeClient:
             logger.error(f"yt-dlp search failed: {e}")
             return []
 
-    def search(self, query: str, max_results: int | None = None) -> list[VideoCandidate]:
+    def search(self, query: str, max_results: Optional[int] = None) -> list[VideoCandidate]:
         """Search YouTube for videos matching the query.
 
         Args:
@@ -201,19 +202,8 @@ class YouTubeClient:
         if max_results is None:
             max_results = self.config.max_results_per_query
 
-        # Check cache first
-        cache_key = self._get_cache_key(query, max_results)
-        cached = self._load_from_cache(cache_key)
-        if cached is not None:
-            return cached
-
-        # Search using yt-dlp
+        # Always search fresh - no caching to ensure we get the best clips
         candidates = self._search_ytdlp(query, max_results)
-
-        # Save to cache
-        if candidates:
-            self._save_to_cache(cache_key, candidates)
-
         return candidates
 
     def get_video_details(self, video_ids: list[str]) -> dict[str, VideoCandidate]:

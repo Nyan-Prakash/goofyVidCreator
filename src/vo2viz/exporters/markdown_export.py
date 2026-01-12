@@ -7,6 +7,7 @@ from vo2viz.models.beat import Beat
 from vo2viz.models.candidate import BeatCandidates
 from vo2viz.models.config import PipelineConfig
 from vo2viz.models.transcript import Transcript
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -33,8 +34,8 @@ def export_storyboard_markdown(
     beats: list[Beat],
     candidates_by_beat: dict[str, BeatCandidates],
     config: PipelineConfig,
-    transcript: Transcript | None = None,
-    output_path: Path | None = None,
+    transcript: Optional[Transcript] = None,
+    output_path: Optional[Path] = None,
 ) -> str:
     """Export storyboard as Markdown.
 

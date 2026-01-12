@@ -15,6 +15,7 @@ from pydub import AudioSegment
 from pydub.silence import detect_silence
 
 from vo2viz.models.beats import Beat
+from typing import Optional, Union
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +23,7 @@ logger = logging.getLogger(__name__)
 class AudioTimingAnalyzer:
     """Analyze audio for comedic timing cues using librosa and pydub."""
 
-    def __init__(self, audio_path: str | Path):
+    def __init__(self, audio_path: Union[str, Path]):
         """Initialize with audio file.
 
         Args:
@@ -178,7 +179,7 @@ class AudioTimingAnalyzer:
         return tempo_changes
 
     def analyze_punchline_timing(
-        self, beat: Beat, prev_beat: Beat | None = None
+        self, beat: Beat, prev_beat: Optional[Beat] = None
     ) -> dict[str, float | bool]:
         """Analyze if a beat should be a punchline based on audio cues.
 
@@ -246,7 +247,7 @@ class AudioTimingAnalyzer:
 
     def find_natural_beat_boundary(
         self, target_time: float, window: float = 0.5
-    ) -> float | None:
+    ) -> Optional[float]:
         """Find the nearest silence end near a target time for beat boundaries.
 
         Args:

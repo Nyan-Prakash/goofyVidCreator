@@ -1,6 +1,7 @@
 """Beat data models for segmented audio content."""
 
 from enum import Enum
+from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -43,8 +44,8 @@ class Beat(BaseModel):
     words: list[Word] = Field(default_factory=list, description="Words in this beat")
 
     # Analysis results (populated by intent.py)
-    beat_type: BeatType | None = Field(default=None, description="Classified beat type")
-    tone: str | None = Field(default=None, description="Detected tone (serious, ironic, etc.)")
+    beat_type: Optional[BeatType] = Field(default=None, description="Classified beat type")
+    tone: Optional[str] = Field(default=None, description="Detected tone (serious, ironic, etc.)")
     keywords: list[str] = Field(default_factory=list, description="Extracted keywords")
     entities: list[str] = Field(default_factory=list, description="Named entities")
     sentiment: float = Field(default=0.0, ge=-1, le=1, description="Sentiment score")

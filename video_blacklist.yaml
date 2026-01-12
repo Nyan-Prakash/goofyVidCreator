@@ -1,0 +1,36 @@
+# Video Blacklist Configuration
+# Add video IDs or title patterns that should NEVER be used
+
+# BLACKLISTED VIDEO IDs (exact matches)
+# Find video ID from URL: youtube.com/watch?v=VIDEO_ID
+blacklisted_video_ids:
+  - pviYWzu0dzk  # Oprah "you get a car" - timing issues, overused
+  # Add more video IDs here, one per line with a dash
+  # Example:
+  # - dQw4w9WgXcQ  # Rick Roll - overused
+
+# BLACKLISTED TITLE PATTERNS (case-insensitive substring matches)
+# Any video title containing these phrases will be blocked
+blacklisted_patterns:
+  - "oprah you get a car"
+  - "oprah car giveaway"
+  # Add more patterns here
+  # Example:
+  # - "charlie bit my finger"  # Overused classic
+  # - "numa numa"  # Old meme
+
+# HOW TO ADD TO BLACKLIST:
+# 1. Find the bad video in clip_selections.json
+# 2. Copy the video_id field
+# 3. Add it to blacklisted_video_ids section above
+# 4. OR add a title pattern that matches it
+# 5. Run: vo2viz clear-cache --all
+# 6. Re-run the pipeline
+
+# EXAMPLE from clip_selections.json:
+# {
+#   "video_id": "pviYWzu0dzk",
+#   "video_title": "Oprah you get a car",
+#   ...
+# }
+# Add "pviYWzu0dzk" to blacklisted_video_ids list

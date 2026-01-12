@@ -5,7 +5,7 @@ import json
 import logging
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +30,7 @@ class FileCache:
         key_hash = hashlib.sha256(key.encode()).hexdigest()[:32]
         return self.cache_dir / f"{key_hash}.json"
 
-    def get(self, key: str) -> Any | None:
+    def get(self, key: str) -> Optional[Any]:
         """Get a value from the cache.
 
         Args:
@@ -65,7 +65,7 @@ class FileCache:
             cache_path.unlink(missing_ok=True)
             return None
 
-    def set(self, key: str, value: Any, ttl_hours: int | None = None) -> None:
+    def set(self, key: str, value: Any, ttl_hours: Optional[int] = None) -> None:
         """Set a value in the cache.
 
         Args:

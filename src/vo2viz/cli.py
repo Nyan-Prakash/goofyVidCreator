@@ -4,7 +4,7 @@ import logging
 import os
 import sys
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Optional
 
 import typer
 from dotenv import load_dotenv
@@ -145,7 +145,7 @@ def _run_pipeline(
     config: PipelineConfig, 
     console: Console,
     use_ai: bool = False,
-    openai_api_key: str | None = None,
+    openai_api_key: Optional[str] = None,
 ) -> None:
     """Run the full vo2viz pipeline."""
     logger = logging.getLogger("vo2viz.pipeline")
@@ -232,7 +232,7 @@ def _run_pipeline(
             youtube_client = YouTubeClient(config.youtube_config, config.cache_dir)
             scoring_config = config.scoring_config
 
-            prev_top_candidate: VideoCandidate | None = None
+            prev_top_candidate: Optional[VideoCandidate] = None
 
             for i, beat in enumerate(beats):
                 progress.update(task, advance=1, description=f"Searching YouTube ({i + 1}/{len(beats)})...")
@@ -325,14 +325,92 @@ def version_command() -> None:
 
 @app.command("clear-cache")
 def clear_cache_command(
-    cache_dir: Annotated[Path, typer.Option("--cache-dir", help="Cache directory")] = Path("./out/cache"),
+    all: Annotated[bool, typer.Option("--all", help="Clear all caches (videos, searches, transcripts, meme db)")] = False,
+    videos: Annotated[bool, typer.Option("--videos", help="Clear downloaded video cache")] = False,
+    searches: Annotated[bool, typer.Option("--searches", help="Clear YouTube search cache")] = False,
+    transcripts: Annotated[bool, typer.Option("--transcripts", help="Clear transcript cache")] = False,
+    meme_db: Annotated[bool, typer.Option("--meme-db", help="Clear meme database")] = False,
 ) -> None:
-    """Clear the API response cache."""
-    from vo2viz.utils.cache import FileCache
-
-    cache = FileCache(cache_dir)
-    count = cache.clear()
-    console.print(f"Cleared {count} cached entries from {cache_dir}")
+    """Clear cached data (videos, searches, transcripts, meme database).
+    
+    Examples:
+        vo2viz clear-cache --all              # Clear everything
+        vo2viz clear-cache --videos           # Clear only downloaded videos
+        vo2viz clear-cache --searches --videos # Clear searches and videos
+    """
+    import shutil
+    
+    # If no specific flags, show help
+    if not any([all, videos, searches, transcripts, meme_db]):
+        console.print("❌ Please specify what to clear. Use --all to clear everything.")
+        console.print("   Examples:")
+        console.print("     vo2viz clear-cache --all")
+        console.print("     vo2viz clear-cache --videos --searches")
+        return
+    
+    stats = {"deleted": 0, "mb_freed": 0.0}
+    
+    def clear_pattern(pattern: str, description: str) -> None:
+        """Clear files matching a glob pattern."""
+        base_dir = Path.cwd()
+        for path in base_dir.glob(pattern):
+            try:
+                if path.is_file():
+                    size_mb = path.stat().st_size / (1024 * 1024)
+                    stats["mb_freed"] += size_mb
+                    path.unlink()
+                    stats["deleted"] += 1
+                elif path.is_dir():
+                    file_count = len(list(path.glob("*")))
+                    for file in path.glob("*"):
+                        if file.is_file():
+                            stats["mb_freed"] += file.stat().st_size / (1024 * 1024)
+                    shutil.rmtree(path)
+                    stats["deleted"] += file_count
+            except Exception as e:
+                console.print(f"  ⚠️  Error clearing {path}: {e}")
+    
+    console.print("🗑️  Clearing caches...")
+    console.print()
+    
+    # Clear YouTube searches
+    if all or searches:
+        console.print("  Clearing YouTube search cache...")
+        clear_pattern("output*/cache/yt_search_*.json", "YouTube searches")
+        clear_pattern("data/cache/yt_search_*.json", "YouTube searches")
+        console.print("    ✓ YouTube search cache cleared")
+    
+    # Clear downloaded videos
+    if all or videos:
+        console.print("  Clearing downloaded videos...")
+        clear_pattern("output*/cache/videos/", "Videos")
+        clear_pattern("data/cache/*.mp4", "Videos")
+        console.print("    ✓ Video cache cleared")
+    
+    # Clear transcripts
+    if all or transcripts:
+        console.print("  Clearing transcripts...")
+        clear_pattern("output*/cache/transcript_*.json", "Transcripts")
+        clear_pattern("data/cache/transcript_*.json", "Transcripts")
+        console.print("    ✓ Transcript cache cleared")
+    
+    # Clear meme database
+    if all or meme_db:
+        console.print("  Clearing meme database...")
+        meme_db_path = Path.home() / ".cache" / "vo2viz" / "extended_meme_database.json"
+        if meme_db_path.exists():
+            try:
+                size_mb = meme_db_path.stat().st_size / (1024 * 1024)
+                stats["mb_freed"] += size_mb
+                meme_db_path.unlink()
+                stats["deleted"] += 1
+            except Exception as e:
+                console.print(f"  ⚠️  Error clearing meme database: {e}")
+        console.print("    ✓ Meme database cleared")
+    
+    console.print()
+    console.print(f"✅ Cleared {stats['deleted']} items ({stats['mb_freed']:.2f} MB freed)")
+    console.print("   Next run will fetch fresh data from YouTube!")
 
 
 # Register the render command

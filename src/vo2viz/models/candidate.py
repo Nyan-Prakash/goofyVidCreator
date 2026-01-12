@@ -5,17 +5,18 @@ from datetime import datetime
 from pydantic import BaseModel, Field
 
 from vo2viz.models.beat import CutawayStyle
+from typing import Optional
 
 
 class TimestampHint(BaseModel):
     """A suggested timestamp range within a video."""
 
     start_sec: int = Field(..., ge=0, description="Start time in seconds")
-    end_sec: int | None = Field(default=None, description="End time in seconds (if known)")
+    end_sec: Optional[int] = Field(default=None, description="End time in seconds (if known)")
     label: str = Field(..., description="Chapter/section label")
 
     @property
-    def duration(self) -> int | None:
+    def duration(self) -> Optional[int]:
         """Duration of the hint in seconds, if end is known."""
         if self.end_sec is not None:
             return self.end_sec - self.start_sec
@@ -49,25 +50,25 @@ class ScoreBreakdown(BaseModel):
     def total(self) -> float:
         """Calculate total score with weights.
 
-        Updated weights to prioritize humor and recognizability:
-        - humor_potential: 20% (highest priority - makes videos funnier)
-        - recognizability: 10% (viral memes are better)
-        - visual_quality: 5% (avoid bad clips)
-        - relevance: 25% (down from 35%)
-        - quality: 15% (down from 25%)
-        - recency: 10% (down from 15%)
-        - duration_fit: 10% (down from 15%)
-        - timestamp_bonus: 5% (down from 10%)
+        Updated weights to prioritize relevance and literal clips over viral classics:
+        - relevance: 35% (HIGHEST - exact match is priority)
+        - recency: 20% (UP - prefer modern clips, not 2010 classics)
+        - humor_potential: 15% (balanced - funny but relevant)
+        - duration_fit: 10% (literal clips are usually short)
+        - recognizability: 8% (down - avoid over-using viral classics)
+        - quality: 7% (DOWN significantly - views don't matter as much)
+        - timestamp_bonus: 3% (helpful but not critical)
+        - visual_quality: 2% (avoid bad clips)
         """
         return (
-            self.relevance * 0.25  # DOWN from 0.35
-            + self.quality * 0.15  # DOWN from 0.25
-            + self.recency * 0.10  # DOWN from 0.15
-            + self.duration_fit * 0.10  # DOWN from 0.15
-            + self.timestamp_bonus * 0.05  # DOWN from 0.10
-            + self.humor_potential * 0.20  # NEW - highest priority!
-            + self.recognizability * 0.10  # NEW - viral memes
-            + self.visual_quality * 0.05  # NEW - avoid bad clips
+            self.relevance * 0.35  # UP - prioritize exact matches
+            + self.recency * 0.20  # UP - modern clips over classics
+            + self.humor_potential * 0.15  # Balanced
+            + self.duration_fit * 0.10  # Short literal clips
+            + self.recognizability * 0.08  # DOWN - less viral classics
+            + self.quality * 0.07  # DOWN significantly - views matter less
+            + self.timestamp_bonus * 0.03  # Minimal weight
+            + self.visual_quality * 0.02  # Minimal weight
             - self.diversity_penalty
         )
 
@@ -82,11 +83,11 @@ class VideoCandidate(BaseModel):
     description: str = Field(default="", description="Video description")
     view_count: int = Field(default=0, ge=0, description="View count")
     duration_seconds: int = Field(default=0, ge=0, description="Video duration in seconds")
-    published_at: datetime | None = Field(default=None, description="Publication date")
+    published_at: Optional[datetime] = Field(default=None, description="Publication date")
     thumbnail_url: str = Field(default="", description="Thumbnail URL")
 
     # Scoring
-    score_breakdown: ScoreBreakdown | None = Field(
+    score_breakdown: Optional[ScoreBreakdown] = Field(
         default=None, description="Detailed score breakdown"
     )
     total_score: float = Field(default=0.0, ge=0, description="Total computed score")
@@ -96,7 +97,7 @@ class VideoCandidate(BaseModel):
         default_factory=list, description="Suggested timestamp ranges"
     )
     query_source: str = Field(default="", description="Which query found this video")
-    cutaway_style: CutawayStyle | None = Field(
+    cutaway_style: Optional[CutawayStyle] = Field(
         default=None, description="Cutaway style if from cutaway query"
     )
     notes: list[str] = Field(

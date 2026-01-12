@@ -15,6 +15,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from typing import Union
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +33,7 @@ class VisualQualityAnalyzer:
             logger.warning("Face cascade not loaded - face detection will be disabled")
 
     def sample_frames(
-        self, video_path: str | Path, num_samples: int = 10
+        self, video_path: Union[str, Path], num_samples: int = 10
     ) -> list[np.ndarray]:
         """Extract evenly-spaced frames from video for analysis.
 
@@ -275,7 +276,7 @@ class VisualQualityAnalyzer:
         return cuts
 
     def score_video_quality(
-        self, video_path: str | Path, num_samples: int = 10
+        self, video_path: Union[str, Path], num_samples: int = 10
     ) -> dict[str, float | int]:
         """Comprehensive video quality scoring.
 
@@ -348,7 +349,7 @@ class VisualQualityAnalyzer:
                 "overall_score": 0.2,
             }
 
-    def quick_score(self, video_path: str | Path) -> dict[str, float | int]:
+    def quick_score(self, video_path: Union[str, Path]) -> dict[str, float | int]:
         """Quick scoring with fewer samples (for fast pipeline).
 
         Args:

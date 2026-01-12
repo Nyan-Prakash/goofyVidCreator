@@ -3,7 +3,7 @@
 import hashlib
 import logging
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 import yt_dlp
 
@@ -22,7 +22,7 @@ class VideoDownloader:
         self.cache_dir = cache_dir
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
-    def download(self, video_id: str, video_url: str | None = None, max_duration: int = 3600) -> Path:
+    def download(self, video_id: str, video_url: Optional[str] = None, max_duration: int = 3600) -> Path:
         """Download a video and return the path to the file.
         
         Args:
@@ -39,13 +39,14 @@ class VideoDownloader:
         if video_url is None:
             video_url = f"https://www.youtube.com/watch?v={video_id}"
 
-        # Check if already downloaded
+        # Generate output path (always re-download to get fresh clips)
         video_hash = hashlib.md5(video_id.encode()).hexdigest()[:12]
         output_path = self.cache_dir / f"{video_hash}.mp4"
 
+        # Delete existing file if present to force fresh download
         if output_path.exists():
-            logger.info(f"Video {video_id} already cached at {output_path}")
-            return output_path
+            logger.info(f"Removing cached video {video_id} to download fresh")
+            output_path.unlink()
 
         # First, check video duration WITHOUT downloading
         logger.info(f"Checking video {video_id} duration...")
@@ -94,7 +95,7 @@ class VideoDownloader:
             raise
 
 
-def download_video(video_id: str, cache_dir: Path, video_url: str | None = None) -> Path:
+def download_video(video_id: str, cache_dir: Path, video_url: Optional[str] = None) -> Path:
     """Convenience function to download a single video.
     
     Args:
@@ -112,7 +113,7 @@ def download_video(video_id: str, cache_dir: Path, video_url: str | None = None)
 def download_videos_for_storyboard(
     storyboard_data: dict[str, Any],
     cache_dir: Path,
-    max_downloads: int | None = None,
+    max_downloads: Optional[int] = None,
 ) -> dict[str, Path]:
     """Download all top-ranked videos from a storyboard.
     

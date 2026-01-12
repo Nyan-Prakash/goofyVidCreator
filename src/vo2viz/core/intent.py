@@ -4,6 +4,7 @@ import logging
 import re
 
 from vo2viz.models.beat import Beat, BeatType
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -149,7 +150,7 @@ def _extract_keywords(text: str) -> list[str]:
 
 def _calculate_punchline_score(
     beat: Beat,
-    prev_beat: Beat | None,
+    prev_beat: Optional[Beat],
 ) -> float:
     """Calculate punchline likelihood score (0.0 to 1.0).
 
@@ -293,7 +294,7 @@ def _detect_tone(beat: Beat) -> str:
 
 def _calculate_punchline_score_enhanced(
     beat: Beat,
-    prev_beat: Beat | None,
+    prev_beat: Optional[Beat],
     audio_analysis: dict[str, float | bool] | None = None,
 ) -> float:
     """Enhanced punchline scoring combining text and audio analysis.
@@ -334,7 +335,7 @@ def _calculate_punchline_score_enhanced(
     return combined
 
 
-def analyze_beats(beats: list[Beat], audio_path: str | None = None) -> list[Beat]:
+def analyze_beats(beats: list[Beat], audio_path: Optional[str] = None) -> list[Beat]:
     """Analyze all beats and populate their NLP fields.
 
     Optionally uses audio analysis for enhanced punchline detection.
@@ -361,7 +362,7 @@ def analyze_beats(beats: list[Beat], audio_path: str | None = None) -> list[Beat
         except Exception as e:
             logger.warning(f"Could not initialize audio analyzer: {e}")
 
-    prev_beat: Beat | None = None
+    prev_beat: Optional[Beat] = None
 
     for beat in beats:
         # Extract keywords

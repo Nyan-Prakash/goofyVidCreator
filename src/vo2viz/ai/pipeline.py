@@ -7,14 +7,13 @@ import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Union
 
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
 from rich.table import Table
 
 from vo2viz.ai.smart_segmenter import SmartSegmenter, SmartClipMatcher, SmartBeat
-from vo2viz.ai.meme_database import get_meme_info, suggest_alternative_searches
 from vo2viz.clients.youtube_client import YouTubeClient
 from vo2viz.core.transcribe import transcribe_audio
 from vo2viz.video_editor.downloader import VideoDownloader
@@ -79,8 +78,8 @@ class IntelligentVideoPipeline:
     
     def process_audio(
         self,
-        audio_path: str | Path,
-        output_dir: str | Path,
+        audio_path: Union[str, Path],
+        output_dir: Union[str, Path],
         topic: str = "internet commentary",
         style: str = "degenerocity-style with memes and reaction clips",
         whisper_model: str = "medium",
@@ -228,12 +227,6 @@ class IntelligentVideoPipeline:
         primary_clip = beat.primary_clip
         search_query = primary_clip.get("search_query", "")
         
-        # Check if we have meme info for better searching
-        meme_info = get_meme_info(search_query)
-        if meme_info:
-            # Use known keywords for better results
-            search_query = meme_info["keywords"][0]
-        
         # Search YouTube - returns list of VideoCandidate objects
         search_results = self.youtube_client.search(
             query=search_query,
@@ -241,22 +234,15 @@ class IntelligentVideoPipeline:
         )
         
         if not search_results:
-            # Try alternative searches
-            alt_queries = suggest_alternative_searches(primary_clip.get("clip_description", ""))
-            for alt_query in alt_queries:
-                search_results = self.youtube_client.search(query=alt_query, max_results=5)
-                if search_results:
-                    break
-        
-        # If still no results, use alternatives from beat
-        if not search_results and beat.alternative_clips:
-            for alt_clip in beat.alternative_clips:
-                search_results = self.youtube_client.search(
-                    query=alt_clip.get("search_query", ""),
-                    max_results=5,
-                )
-                if search_results:
-                    break
+            # Fallback: use alternatives from beat
+            if beat.alternative_clips:
+                for alt_clip in beat.alternative_clips:
+                    search_results = self.youtube_client.search(
+                        query=alt_clip.get("search_query", ""),
+                        max_results=5,
+                    )
+                    if search_results:
+                        break
         
         # Use AI to find best match
         if search_results:
@@ -295,16 +281,9 @@ class IntelligentVideoPipeline:
             # Determine clip timestamps
             video_id = best_match.get("video_id", filtered_results[0].video_id)
             
-            # Use meme database for known timestamps if available
+            # Use AI-suggested timestamps
             clip_start = best_match.get("suggested_start_time", 0)
             clip_end = best_match.get("suggested_end_time")
-            
-            if meme_info and not clip_end:
-                # Use known key moments
-                key_moments = meme_info.get("key_moments", {})
-                if key_moments:
-                    first_moment = list(key_moments.values())[0]
-                    clip_start, clip_end = first_moment
             
             if not clip_end:
                 # Default to beat duration
@@ -424,3 +403,76 @@ class IntelligentVideoPipeline:
         # Stats
         high_conf = sum(1 for s in selections if s.confidence > 0.7)
         console.print(f"[bold]High confidence clips:[/bold] {high_conf}/{len(selections)}")
+
+
+def main():
+    """CLI entry point for the intelligent video pipeline."""
+    import sys
+    
+    if len(sys.argv) < 2:
+        console.print("[red]Usage:[/red] python -m vo2viz.ai.pipeline <audio_file> [--output OUTPUT_DIR]")
+        console.print("\nExample:")
+        console.print("  python -m vo2viz.ai.pipeline audio.mp3 --output output_fresh")
+        sys.exit(1)
+    
+    audio_path = Path(sys.argv[1])
+    
+    if not audio_path.exists():
+        console.print(f"[red]Error:[/red] Audio file not found: {audio_path}")
+        sys.exit(1)
+    
+    # Parse output directory
+    output_dir = Path("output")
+    if "--output" in sys.argv:
+        idx = sys.argv.index("--output")
+        if idx + 1 < len(sys.argv):
+            output_dir = Path(sys.argv[idx + 1])
+    
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
+    console.print(f"[bold cyan]🎬 Intelligent Video Pipeline[/bold cyan]")
+    console.print(f"Audio: {audio_path}")
+    console.print(f"Output: {output_dir}")
+    console.print()
+    
+    # Check for API keys
+    openai_key = os.environ.get("OPENAI_API_KEY")
+    youtube_key = os.environ.get("YOUTUBE_API_KEY", "dummy")  # yt-dlp doesn't need real key
+    
+    if not openai_key:
+        console.print("[red]Error:[/red] OPENAI_API_KEY environment variable not set")
+        console.print("Set it with: export OPENAI_API_KEY=your_key_here")
+        sys.exit(1)
+    
+    # Create pipeline
+    youtube_config = YouTubeConfig(
+        api_key=youtube_key,
+        max_results_per_query=10,
+    )
+    
+    pipeline = IntelligentVideoPipeline(
+        openai_api_key=openai_key,
+        youtube_config=youtube_config,
+        output_dir=output_dir,
+    )
+    
+    try:
+        # Run the pipeline
+        final_video = pipeline.run(audio_path)
+        
+        console.print()
+        console.print("[bold green]✅ Pipeline complete![/bold green]")
+        console.print(f"Final video: {final_video}")
+        
+    except KeyboardInterrupt:
+        console.print("\n[yellow]Pipeline interrupted by user[/yellow]")
+        sys.exit(130)
+    except Exception as e:
+        console.print(f"\n[red]Error:[/red] {e}")
+        import traceback
+        traceback.print_exc()
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

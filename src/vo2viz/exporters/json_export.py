@@ -4,7 +4,7 @@ import json
 import logging
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 from vo2viz.models.beat import Beat
 from vo2viz.models.candidate import BeatCandidates
@@ -26,8 +26,8 @@ def export_storyboard_json(
     beats: list[Beat],
     candidates_by_beat: dict[str, BeatCandidates],
     config: PipelineConfig,
-    transcript: Transcript | None = None,
-    output_path: Path | None = None,
+    transcript: Optional[Transcript] = None,
+    output_path: Optional[Path] = None,
 ) -> dict[str, Any]:
     """Export storyboard as JSON.
 

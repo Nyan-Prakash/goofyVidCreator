@@ -13,7 +13,7 @@ import logging
 import re
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 import requests
 from bs4 import BeautifulSoup
@@ -365,7 +365,7 @@ class MemeDatabaseBuilder:
 
         return database
 
-    def load_database(self) -> dict[str, Any] | None:
+    def load_database(self) -> Optional[dict[str, Any]]:
         """Load existing database from cache.
 
         Returns:

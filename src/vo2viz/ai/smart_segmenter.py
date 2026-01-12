@@ -8,11 +8,14 @@ Analyzes transcript and creates intelligent beat splits based on:
 """
 
 import json
+import logging
 import os
 from dataclasses import dataclass
 from typing import Optional
 
 import openai
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -46,12 +49,20 @@ class SmartSegmenter:
 
 Your job: Analyze a voiceover transcript and create a beat-by-beat storyboard where EVERY moment has a PERFECT, LITERAL, FUNNY visual.
 
-CORE PHILOSOPHY - BE LITERAL AND DIRECT:
-Every word should have a matching visual that is:
-1. **LITERAL** - If they say "dancing", show someone ACTUALLY dancing RIGHT NOW
-2. **FUNNY** - Choose the most ridiculous, meme-worthy version
-3. **RECOGNIZABLE** - Use clips people will instantly recognize and laugh at
-4. **SPECIFIC** - Not generic stock footage, but EXACT moments from famous memes
+CORE PHILOSOPHY - BE ULTRA-LITERAL AND HYPER-SPECIFIC:
+Every word MUST have a matching visual that is:
+1. **ULTRA-LITERAL** - If they say "dancing", show someone ACTUALLY dancing RIGHT NOW, not a video about dancing
+2. **HYPER-SPECIFIC** - "UAMC handshake" means show THE EXACT HANDSHAKE MOMENT, not him sitting or talking
+3. **FUNNY & RECOGNIZABLE** - Use clips people will instantly recognize and laugh at
+4. **ACTION-BASED** - Show the ACTION happening, not compilations or reactions about it
+5. **CONTEXTUALLY RELEVANT** - Every clip must make IMMEDIATE sense to the viewer
+
+CRITICAL RULE: LITERAL MEANS LITERAL!
+- "handshake" → Show TWO PEOPLE ACTUALLY SHAKING HANDS (not one person sitting)
+- "people with phones" → Show MULTIPLE PEOPLE HOLDING/USING PHONES (not a video about phones)
+- "doing goofy shit" → Show someone doing SOMETHING RIDICULOUS RIGHT NOW (not talking about it)
+- "goes viral" → Show the SPREAD/SHARING ACTION (not just the original content)
+- "everyone" or "everybody" → Show MULTIPLE/MANY people (not just one person)
 
 CRITICAL: You must suggest SPECIFIC, FAMOUS, RECOGNIZABLE clips - NOT generic stock footage or random videos!
 
@@ -75,19 +86,33 @@ YOUR CLIP VOCABULARY (use these actual memes):
 - "success" → "Stonks" guy, Leonardo DiCaprio cheering
 - "failure" → "This is fine" dog in burning room
 
-LITERAL MATCHING RULES:
-1. Match ACTION to ACTION:
-   - "doing a backflip" → Find someone LITERALLY doing a backflip
-   - "Mark Zuckerberg" → Show ACTUAL Zuckerberg footage
-   - "everybody participating" → Show MULTIPLE people doing the thing
+LITERAL MATCHING RULES - FOLLOW THESE EXACTLY:
 
-2. Match EMOTION to FAMOUS EMOTIONAL MOMENTS:
-   - "confused" → Confused Nick Young, NOT generic confused person
-   - "excited" → Overly excited reactions, NOT stock footage of smiling
+1. Match ACTION to ACTUAL ACTION HAPPENING:
+   - "doing a backflip" → Search: "person backflip compilation" → Find someone MID-BACKFLIP
+   - "handshake" → Search: "epic handshake meme" → Find THE ACTUAL HANDSHAKE MOMENT (not before/after)
+   - "everybody participating" → Search: "crowd doing the thing" → Show MULTIPLE people actively doing it
 
-3. Match CONCEPT to VISUAL METAPHOR:
-   - "goes viral" → Domino effect, explosion spreading, phones everywhere
-   - "pop culture" → Montage of iconic moments, NOT just people watching TV
+2. Match PEOPLE/ENTITIES to ACTUAL FOOTAGE OF THEM:
+   - "Mark Zuckerberg" → Search: "Mark Zuckerberg awkward moments" → Show REAL Zuckerberg
+   - "UAMC" → Search: "UAMC interview moments" → Show ACTUAL UAMC person
+   - Name mentioned → Show that ACTUAL person, not a generic stand-in
+
+3. Match EMOTION to FAMOUS EMOTIONAL PEAK MOMENTS:
+   - "confused" → Search: "confused Nick Young reaction" → Start at 0:02 when question marks appear
+   - "excited" → Search: "overly excited kid Christmas" → Start at scream/jump moment
+   - "shocked" → Search: "Surprised Pikachu meme" → Start at 0:02 when face is visible
+
+4. Match CONCEPT to VISUAL METAPHOR (SHOWING THE ACTION):
+   - "goes viral" → Search: "video goes viral phones recording" → Show SPREADING action
+   - "everybody with phones" → Search: "crowd holding phones concert" → Show MANY PEOPLE with phones out
+   - "pop culture" → Search: "iconic pop culture moments mashup" → Fast cuts of famous scenes
+
+5. QUALITY CHECK - REJECT IF:
+   ❌ Video shows wrong action (sitting when you need handshake)
+   ❌ Video is a compilation/reaction/explanation (not the actual thing)
+   ❌ Video is just text/lyrics (no actual visual content)
+   ❌ Video doesn't match the literal words spoken
 
 BEAT SPLITTING STRATEGY:
 - 2-4 seconds: Quick reaction shots, meme hits, visual punchlines
@@ -174,12 +199,46 @@ Create beat segments with these rules:
 4. TRANSITIONS between topics need visual breaks
 5. Lists/examples should be rapid-fire with quick cuts
 
-CLIP SELECTION RULES (VERY IMPORTANT):
+CLIP SELECTION RULES (ULTRA-CRITICAL - READ THIS TWICE):
+
+🎯 **LITERAL MATCHING IS #1 PRIORITY:**
+- If they say "handshake", suggest a video showing AN ACTUAL HANDSHAKE (not sitting, not talking)
+- If they say "everybody with phones", suggest a clip showing MULTIPLE PEOPLE HOLDING PHONES
+- If they say "goes viral", suggest something showing SPREAD/SHARING (not just the original video)
+- If they say a PERSON'S NAME, suggest footage of THAT ACTUAL PERSON
+
+❌ **COMMON MISTAKES TO AVOID:**
+1. Suggesting compilations/reactions instead of the actual thing
+2. Suggesting "about X" videos instead of "showing X" videos
+3. Starting clips at 0:00 when the good part is later
+4. Picking similar-ish clips instead of EXACTLY matching clips
+5. Using text-only/lyric videos (no visual action)
+
+✅ **SEARCH QUERY QUALITY CHECKLIST:**
+- Is it a FAMOUS, RECOGNIZABLE meme/moment? (millions of views)
+- Does it show the LITERAL action/emotion/concept? (not just talk about it)
+- Can I picture the EXACT VISUAL this will show?
+- Would viewers laugh because they RECOGNIZE it and it FITS PERFECTLY?
+
+**EXAMPLES OF GOOD LITERAL MATCHES:**
+✅ "doing a funny dance" → "Orange Justice dance meme" (shows ACTUAL dancing)
+✅ "everyone got phones" → "crowd recording concert with phones" (shows MULTIPLE phones)
+✅ "epic handshake" → "Predator handshake meme" or "The Parent Trap handshake" (shows THE HANDSHAKE)
+✅ "Mark Zuckerberg" → "Mark Zuckerberg awkward testimony" (shows ACTUAL Zuckerberg)
+✅ "goes viral" → "crowd phones recording domino effect" (shows SPREADING action)
+
+**EXAMPLES OF BAD NON-LITERAL MATCHES:**
+❌ "handshake" → video of person sitting (NO HANDSHAKE VISIBLE)
+❌ "everybody" → video showing one person (NOT MULTIPLE PEOPLE)
+❌ "phones" → video about phones but not showing them (NOT LITERAL)
+❌ "dancing" → video explaining dance moves (NOT SHOWING DANCING)
+❌ "viral" → the original video itself (NOT SHOWING IT SPREADING)
+
 - ONLY suggest clips that are FAMOUS and RECOGNIZABLE (millions of views)
 - Think: "What meme would be PERFECT here?" not "What stock footage matches?"
 - Use actual meme names like "confused Nick Young", "surprised Pikachu", "crying Jordan"
 - Movie/TV clips should be ICONIC scenes everyone knows
-- The goal is for viewers to LAUGH because they recognize the reference
+- The goal is for viewers to LAUGH because they recognize the reference AND it matches literally
 
 For each beat, suggest:
 - A PRIMARY clip: A SPECIFIC, FAMOUS meme/viral clip that LITERALLY matches what's being said
@@ -310,6 +369,20 @@ Remember: Famous memes > Generic footage. Viewers should recognize EVERY clip!""
 class SmartClipMatcher:
     """AI-powered clip matching that finds specific moments."""
     
+    # BLACKLIST: Videos that should NEVER be used (timing issues, overused, etc.)
+    BLACKLISTED_VIDEO_IDS = {
+        "5KRQZPv_wXU",  # Free Cars Oprah - different version, also bad timing
+        "pviYWzu0dzk",  # Oprah "you get a car" - timing issues, overused
+        # Add more video IDs here as needed
+    }
+    
+    BLACKLISTED_PATTERNS = [
+        "free cars",  # catch all Oprah car variants
+        "oprah you get a car",
+        "oprah car giveaway",
+        # Add more title patterns to block
+    ]
+    
     CLIP_ANALYSIS_PROMPT = """You are a professional video editor finding the PERFECT moment in a video for a comedic edit.
 
 CONTEXT:
@@ -322,7 +395,21 @@ Why it should fit: {why_it_fits}
 SEARCH RESULTS:
 {search_results}
 
-YOUR JOB: Find the EXACT MOMENT in one of these videos that matches what we need.
+YOUR JOB: Find the EXACT MOMENT in one of these videos that LITERALLY shows what we need.
+
+⚠️ **BEFORE YOU PICK A VIDEO, ASK THESE QUESTIONS:**
+1. Does this video show the LITERAL action/person/thing mentioned? (not talk about it, SHOW it)
+2. If the beat says "handshake", does the video actually show TWO PEOPLE SHAKING HANDS?
+3. If the beat says "everybody", does the video show MULTIPLE PEOPLE?
+4. If the beat says a person's name, does it show THAT ACTUAL PERSON?
+5. Is this the actual content or a compilation/reaction about the content?
+
+❌ **AUTO-REJECT IF:**
+- Video is compilation/reaction/explained/analysis (NOT the actual thing)
+- Video shows wrong action (sitting when we need handshake)
+- Video is text-only/lyric video (no visual action)
+- Video is "about X" but doesn't actually "show X"
+- Title says "compilation", "top 10", "explained", "reaction"
 
 CRITICAL RULES FOR LITERAL CLIPS:
 1. If the narration mentions a SPECIFIC action, find that EXACT action in the video
@@ -401,19 +488,67 @@ CRITICAL - AVOID TEXT-ONLY CONTENT:
 - If it's a title card compilation = BAD
 - We want VISUAL ACTION (people, faces, movement), not animated text
 
-TIMESTAMP GUIDANCE:
-- Meme videos: The punchline is usually 2-8 seconds in
-- Reaction videos: Skip the context, go straight to the reaction peak
-- Dance videos: Find the signature move or hook
-- Movie/TV scenes: Find the iconic line/moment, not the setup
-- Viral moments: The "oh shit" moment, not the 30 seconds before
+TIMESTAMP GUIDANCE - CRITICAL FOR GETTING THE RIGHT MOMENT:
+
+**THE #1 MISTAKE: Starting at 0:00 when the good part is later!**
+
+TIMESTAMP RULES (FOLLOW THESE EXACTLY):
+1. **Meme videos (2-30s duration):**
+   - The punchline is usually 2-8 seconds in, NOT at 0:00
+   - ALWAYS skip the intro/setup
+   - Example: "Surprised Pikachu" → Start at 0:02 (when face appears), not 0:00
+
+2. **Reaction videos:**
+   - Skip ALL context and setup
+   - Start EXACTLY when the reaction peaks
+   - Example: "Shocked reaction" → Start when mouth opens wide, not when they start watching
+
+3. **Dance/Action videos:**
+   - Find the signature move or best moment
+   - Example: "Harlem Shake" → Start at 0:15 (drop), not 0:00 (boring intro)
+
+4. **Movie/TV clips:**
+   - Find the EXACT line or moment referenced
+   - Skip ALL setup dialogue
+   - Example: Quote reference → Start 1-2s before the quote, not at scene start
+
+5. **Viral moments:**
+   - The "holy shit" moment, not the 30 seconds before
+   - Example: Epic fail → Start right before impact, not showing the entire approach
+
+**MINIMUM DURATION RULE:**
+- NEVER use clips shorter than 2 seconds (they're too quick to see)
+- If video is short, use more of it (3-5 seconds minimum)
+- suggested_end_time MUST be at least 2.5 seconds after start
+- Ideal clip length: 3-6 seconds
+
+**HOW TO FIND THE RIGHT TIMESTAMP:**
+1. Look at video duration - if it's 5-30 seconds, assume intro is 1-3 seconds
+2. Read video title/description for timestamp hints
+3. For memes, the good part is usually 20-40% into the video, not at 0:00
+4. Ask: "If I showed this to someone, what would make them laugh/react?"
+5. Start clips 0.5-1 second BEFORE the peak moment (build anticipation)
 
 EXAMPLES OF GOOD TIMESTAMP CHOICES:
-- Harlem Shake: Start at 0:15 (when everyone goes wild), not 0:00
-- Oprah car meme: Start at 0:03 (the "YOU GET A CAR!" moment), not 0:00
-- Thanos snap: Start at 0:42 (right before the snap), not 0:00
-- Confused Nick Young: Start at 0:02 (when question marks appear), not 0:00
-- Distracted boyfriend: Start at 0:01 (the turn), not 0:00
+✅ Harlem Shake: Start 0:15 (drop), end 0:21 (6s clip showing the chaos)
+✅ Oprah car meme: Start 0:03 (YOU GET A CAR!), end 0:08 (5s clip)
+✅ Thanos snap: Start 0:42 (windup), end 0:48 (6s clip with snap)
+✅ Confused Nick Young: Start 0:02 (question marks appear), end 0:05 (3s clip)
+✅ Distracted boyfriend: Start 0:01 (the turn), end 0:04 (3s clip)
+✅ Nyan Cat: Start 0:05 (skip intro), end 0:10 (5s of cat flying)
+✅ Rick Roll: Start 0:43 (chorus "Never gonna give you up"), end 0:49 (6s)
+
+EXAMPLES OF BAD TIMESTAMP CHOICES:
+❌ Starting at 0:00 when video has intro (missing the good part)
+❌ Ending at 0:15 when ending at 1.5 (clip only 1.35s - TOO SHORT)
+❌ Using 0:00-0:05 for a 30s video (probably just title card)
+❌ Using entire video duration (not finding specific moment)
+
+**TIMESTAMP FORMAT:**
+- Use seconds with decimals: 0.5, 2.3, 15.8, etc.
+- Be PRECISE - every 0.1 second matters
+- Start times should rarely be 0.0 or 0.1 (that's almost always wrong)
+- Clip duration = end - start should be 2.5-8 seconds ideal
 
 Return JSON with PRECISE timestamps:
 {{
@@ -422,23 +557,33 @@ Return JSON with PRECISE timestamps:
         "video_title": "title",
         "confidence": 0.0-1.0,
         "reasoning": "why this exact video and moment",
-        "suggested_start_time": 0.0,  // EXACT moment the good part starts (NOT 0:00 unless that's truly the best moment)
-        "suggested_end_time": 5.0,     // When to cut (usually 3-8 seconds after start)
+        "suggested_start_time": 2.5,  // EXACT moment (NOT 0:00 unless truly the best!) - usually 1-5 seconds in
+        "suggested_end_time": 7.0,     // End time (MUST be at least 2.5s after start, ideally 3-6s after)
+        "clip_duration": 4.5,           // = end - start (should be 2.5-8 seconds)
         "literal_match_explanation": "what LITERALLY happens at this timestamp that matches the beat text",
-        "why_this_timestamp": "why we start at this specific time and not at 0:00"
+        "why_this_timestamp": "EXPLAIN: Why we start at this specific time and not at 0:00 - what are we skipping and why",
+        "timestamp_confidence": 0.9     // How confident you are this is the RIGHT moment (0-1)
     }},
     "backup_matches": [
         {{
             "video_id": "id",
-            "video_title": "title",  
+            "video_title": "title",
             "confidence": 0.0-1.0,
-            "suggested_start_time": 0.0,
+            "suggested_start_time": 1.2,
+            "suggested_end_time": 5.5,
             "reasoning": "backup explanation"
         }}
     ]
 }}
 
-Think: "What's the MONEY SHOT in this video?" Start there, not at the beginning!"""
+**CRITICAL CHECKLIST BEFORE SUBMITTING:**
+[ ] Is suggested_start_time > 0.5 for videos longer than 10 seconds? (Skip intro!)
+[ ] Is clip_duration (end - start) at least 2.5 seconds? (Not too short!)
+[ ] Is clip_duration less than 10 seconds? (Not too long!)
+[ ] Did I explain WHY this timestamp and not 0:00?
+[ ] Would this clip show the EXACT moment that's funny/relevant?
+
+Think: "What's the MONEY SHOT in this video? What exact second does the magic happen?" Start there!"""
 
     def __init__(self, api_key: Optional[str] = None):
         self.api_key = api_key or os.environ.get("OPENAI_API_KEY")
@@ -461,8 +606,18 @@ Think: "What's the MONEY SHOT in this video?" Start there, not at the beginning!
         Returns:
             Best match info with video ID and timestamps
         """
+        # FIRST: Filter out blacklisted videos
+        filtered_results = self._filter_blacklisted_videos(search_results)
+        
+        if not filtered_results:
+            logger.warning(
+                f"All search results were blacklisted for beat '{beat.text[:50]}...'. "
+                f"Using original results as fallback."
+            )
+            filtered_results = search_results
+        
         # Format search results for AI
-        formatted_results = self._format_search_results(search_results)
+        formatted_results = self._format_search_results(filtered_results)
         
         clip_info = beat.primary_clip
         
@@ -481,12 +636,240 @@ Think: "What's the MONEY SHOT in this video?" Start there, not at the beginning!
                     ),
                 },
             ],
-            temperature=0.3,  # More precise for matching
+            temperature=0.2,  # Very precise for literal matching
             response_format={"type": "json_object"},
         )
+
+        result = json.loads(response.choices[0].message.content)
+
+        # Validate and fix timestamps
+        result = self._validate_and_fix_timestamps(result, search_results)
         
-        return json.loads(response.choices[0].message.content)
+        # NEW: Validate literal match quality
+        result = self._validate_literal_match(result, beat, search_results)
+
+        return result
     
+    def _filter_blacklisted_videos(self, search_results: list[dict]) -> list[dict]:
+        """Filter out blacklisted videos from search results.
+        
+        Args:
+            search_results: Raw search results from YouTube
+            
+        Returns:
+            Filtered list with blacklisted videos removed
+        """
+        filtered = []
+        
+        for result in search_results:
+            video_id = result.get("video_id", "")
+            title = result.get("title", "").lower()
+            
+            # Check video ID blacklist
+            if video_id in self.BLACKLISTED_VIDEO_IDS:
+                logger.info(f"🚫 Blacklisted video ID: {video_id} - {result.get('title')}")
+                continue
+            
+            # Check title pattern blacklist
+            is_blacklisted = False
+            for pattern in self.BLACKLISTED_PATTERNS:
+                if pattern.lower() in title:
+                    logger.info(f"🚫 Blacklisted by pattern '{pattern}': {result.get('title')}")
+                    is_blacklisted = True
+                    break
+            
+            if not is_blacklisted:
+                filtered.append(result)
+        
+        logger.info(f"Filtered {len(search_results) - len(filtered)} blacklisted videos, {len(filtered)} remaining")
+        return filtered
+    
+    def _validate_literal_match(
+        self, 
+        result: dict, 
+        beat: SmartBeat,
+        search_results: list[dict]
+    ) -> dict:
+        """Validate that the selected clip actually matches the beat text literally.
+        
+        Checks for common mistakes:
+        - Wrong action (sitting vs handshake)
+        - Compilation/reaction video instead of actual content
+        - Text-only video instead of visual action
+        """
+        best_match = result.get("best_match", {})
+        
+        if not best_match:
+            return result
+        
+        video_id = best_match.get("video_id", "")
+        video_title = best_match.get("video_title", "").lower()
+        literal_explanation = best_match.get("literal_match_explanation", "").lower()
+        beat_text = beat.text.lower()
+        
+        # CHECK 1: Is this video blacklisted? (shouldn't happen but double-check)
+        if video_id in self.BLACKLISTED_VIDEO_IDS:
+            logger.error(f"❌ BLACKLISTED VIDEO SELECTED: {video_id} - {video_title}")
+            best_match["literal_match_warnings"] = [
+                "❌ THIS VIDEO IS BLACKLISTED - Should not have been selected!"
+            ]
+            best_match["confidence"] = 0.1  # Nearly zero confidence
+            return result
+        
+        for pattern in self.BLACKLISTED_PATTERNS:
+            if pattern.lower() in video_title:
+                logger.error(f"❌ BLACKLISTED PATTERN MATCHED: '{pattern}' in {video_title}")
+                best_match["literal_match_warnings"] = [
+                    f"❌ Blacklisted pattern '{pattern}' found in title"
+                ]
+                best_match["confidence"] = 0.1
+                return result
+        
+        # CHECK 2: RED FLAG patterns (compilations, reactions, etc.)
+        bad_patterns = [
+            "compilation", "top 10", "reaction", "explained", "analysis",
+            "10 hours", "1 hour", "extended", "full episode", "full movie",
+            "lyric video", "lyrics", "karaoke", "text", "title card"
+        ]
+        
+        has_red_flag = any(pattern in video_title for pattern in bad_patterns)
+        
+        # Check for action mismatch
+        # Example: Beat says "handshake" but literal explanation talks about "sitting"
+        action_keywords = {
+            "handshake": ["shaking hands", "handshake", "greeting", "dap", "fist bump"],
+            "dancing": ["dancing", "dance move", "choreography", "moving", "grooving"],
+            "phones": ["holding phone", "recording", "filming", "phone out", "camera up"],
+            "everybody": ["multiple people", "crowd", "many", "everyone", "group"],
+            "viral": ["spreading", "sharing", "explosion", "domino", "ripple effect"],
+        }
+        
+        # Extract key action words from beat text
+        potential_mismatches = []
+        for action, required_words in action_keywords.items():
+            if action in beat_text:
+                # Check if explanation contains ANY of the required words
+                if not any(word in literal_explanation for word in required_words):
+                    potential_mismatches.append(
+                        f"Beat mentions '{action}' but clip explanation doesn't show that action"
+                    )
+        
+        # Add warnings to result
+        if has_red_flag or potential_mismatches:
+            warnings = []
+            if has_red_flag:
+                warnings.append("⚠️ Video title contains compilation/reaction patterns")
+            warnings.extend(potential_mismatches)
+            
+            best_match["literal_match_warnings"] = warnings
+            best_match["confidence"] = max(0.3, best_match.get("confidence", 0.8) - 0.3)
+            
+            logger.warning(
+                f"Potential literal match issues for beat '{beat.text[:50]}...': {warnings}"
+            )
+        
+        return result
+    
+    def _validate_and_fix_timestamps(self, result: dict, search_results: list[dict]) -> dict:
+        """Validate and fix timestamp issues in AI response.
+
+        Fixes common problems:
+        - Clips shorter than 2.5 seconds
+        - Start times at 0.0 when they shouldn't be
+        - End times beyond video duration
+        """
+        best_match = result.get("best_match", {})
+
+        if not best_match:
+            return result
+
+        # Get video duration from search results
+        video_id = best_match.get("video_id")
+        video_duration = None
+
+        for r in search_results:
+            if r.get("video_id") == video_id:
+                # Parse duration string like "5:23" or "1:15:30"
+                duration_str = r.get("duration", "")
+                try:
+                    parts = duration_str.split(":")
+                    if len(parts) == 2:  # MM:SS
+                        video_duration = int(parts[0]) * 60 + int(parts[1])
+                    elif len(parts) == 3:  # HH:MM:SS
+                        video_duration = int(parts[0]) * 3600 + int(parts[1]) * 60 + int(parts[2])
+                except (ValueError, AttributeError):
+                    pass
+                break
+
+        start_time = best_match.get("suggested_start_time", 0.0)
+        end_time = best_match.get("suggested_end_time", 5.0)
+        clip_duration = end_time - start_time
+
+        # FIX 1: Clip too short (< 2.5 seconds)
+        if clip_duration < 2.5:
+            logger.warning(
+                f"Clip too short ({clip_duration:.2f}s), extending to 3.5s minimum"
+            )
+            # Extend the end time
+            end_time = start_time + 3.5
+            best_match["suggested_end_time"] = end_time
+            best_match["clip_duration"] = 3.5
+
+        # FIX 2: Start time suspiciously at 0.0 for longer videos
+        if video_duration and video_duration > 10 and start_time < 0.5:
+            logger.warning(
+                f"Start time {start_time:.2f}s suspiciously early for {video_duration}s video, "
+                f"adjusting to skip likely intro"
+            )
+            # For videos > 10s, assume 1-3 second intro
+            if video_duration < 30:
+                # Short video: start at 1.5s
+                new_start = 1.5
+            else:
+                # Longer video: start at 2.5s
+                new_start = 2.5
+
+            # Preserve clip duration
+            duration_to_preserve = end_time - start_time
+            best_match["suggested_start_time"] = new_start
+            best_match["suggested_end_time"] = new_start + duration_to_preserve
+
+        # FIX 3: End time beyond video duration
+        if video_duration and end_time > video_duration:
+            logger.warning(
+                f"End time {end_time:.2f}s exceeds video duration {video_duration}s, "
+                f"clamping to video end"
+            )
+            end_time = video_duration - 0.5  # Leave 0.5s buffer
+            best_match["suggested_end_time"] = end_time
+
+            # Ensure minimum duration is still met
+            if end_time - start_time < 2.5:
+                start_time = max(0, end_time - 3.5)
+                best_match["suggested_start_time"] = start_time
+
+        # FIX 4: Clip too long (> 10 seconds)
+        final_duration = best_match["suggested_end_time"] - best_match["suggested_start_time"]
+        if final_duration > 10:
+            logger.warning(
+                f"Clip too long ({final_duration:.2f}s), trimming to 8s maximum"
+            )
+            best_match["suggested_end_time"] = best_match["suggested_start_time"] + 8.0
+
+        # Update clip_duration field
+        best_match["clip_duration"] = (
+            best_match["suggested_end_time"] - best_match["suggested_start_time"]
+        )
+
+        # Log the final timestamps
+        logger.info(
+            f"Final timestamps for {video_id}: "
+            f"{best_match['suggested_start_time']:.2f}s - {best_match['suggested_end_time']:.2f}s "
+            f"(duration: {best_match['clip_duration']:.2f}s)"
+        )
+
+        return result
+
     def _format_search_results(self, results: list[dict]) -> str:
         """Format search results for AI analysis."""
         lines = []

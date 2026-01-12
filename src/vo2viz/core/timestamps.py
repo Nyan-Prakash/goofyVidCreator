@@ -4,6 +4,7 @@ import logging
 import re
 
 from vo2viz.models.candidate import TimestampHint, VideoCandidate
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +39,7 @@ def _parse_timestamp_to_seconds(timestamp: str) -> int:
     return 0
 
 
-def _extract_timestamps_from_line(line: str) -> tuple[int, str] | None:
+def _extract_timestamps_from_line(line: str) -> Optional[tuple[int, str]]:
     """Try to extract a timestamp and label from a single line.
 
     Returns:
@@ -141,7 +142,7 @@ def match_hints_to_keywords(
 
 def add_timestamp_hints_to_candidates(
     candidates: list[VideoCandidate],
-    keywords: list[str] | None = None,
+    keywords: Optional[list[str]] = None,
 ) -> list[VideoCandidate]:
     """Extract and add timestamp hints to video candidates.
 
@@ -179,7 +180,7 @@ def suggest_timestamp_range(
     candidate: VideoCandidate,
     keywords: list[str],
     default_duration: int = 20,
-) -> tuple[int, int] | None:
+) -> Optional[tuple[int, int]]:
     """Suggest a specific timestamp range for a candidate based on keywords.
 
     Args:

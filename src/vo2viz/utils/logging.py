@@ -3,9 +3,10 @@
 import logging
 import os
 import sys
+from typing import Optional
 
 
-def setup_logging(level: str | None = None) -> None:
+def setup_logging(level: Optional[str] = None) -> None:
     """Configure logging for vo2viz.
 
     Args:

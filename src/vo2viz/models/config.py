@@ -4,6 +4,7 @@ from enum import Enum
 from pathlib import Path
 
 from pydantic import BaseModel, Field
+from typing import Optional
 
 
 class PipelineMode(str, Enum):
@@ -101,13 +102,13 @@ class PipelineConfig(BaseModel):
     # Component configs
     beat_config: BeatConfig = Field(default_factory=BeatConfig)
     scoring_config: ScoringConfig = Field(default_factory=ScoringConfig)
-    youtube_config: YouTubeConfig | None = Field(default=None)
+    youtube_config: Optional[YouTubeConfig] = Field(default=None)
 
     # Whisper settings
     whisper_model: str = Field(
         default="medium", description="Whisper model size (tiny, base, small, medium, large)"
     )
-    language: str | None = Field(default=None, description="Language code (auto-detect if None)")
+    language: Optional[str] = Field(default=None, description="Language code (auto-detect if None)")
 
     # Processing options
     max_candidates: int = Field(default=10, ge=1, le=50, description="Max candidates per beat")

@@ -233,6 +233,42 @@ mypy src/vo2viz
 ruff check src/vo2viz
 ```
 
+## Cache Management
+
+The tool caches YouTube searches, downloaded videos, transcripts, and meme databases to speed up re-runs. To clear caches:
+
+### Using the CLI command:
+
+```bash
+# Clear all caches (recommended for fresh results)
+python3 -m vo2viz clear-cache --all
+
+# Clear specific caches
+python3 -m vo2viz clear-cache --videos      # Clear downloaded videos only
+python3 -m vo2viz clear-cache --searches    # Clear YouTube search results
+python3 -m vo2viz clear-cache --transcripts # Clear transcripts
+python3 -m vo2viz clear-cache --meme-db     # Clear meme database
+
+# Combine flags
+python3 -m vo2viz clear-cache --videos --searches
+```
+
+### Using the convenience scripts:
+
+```bash
+# Shell script (fast)
+./clear_cache.sh
+
+# Python script (with detailed stats)
+python3 clear_cache.py
+```
+
+**When to clear cache:**
+- Getting same old clips (Oprah, Charlie Bit My Finger, etc.)
+- Want fresh YouTube search results
+- Testing new scoring/ranking changes
+- Freeing up disk space
+
 ## API Quota Management
 
 The YouTube Data API has a daily quota of 10,000 units:

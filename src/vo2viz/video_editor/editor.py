@@ -2,7 +2,7 @@
 
 import logging
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional, Union
 
 from moviepy import (
     AudioFileClip,
@@ -14,6 +14,98 @@ from moviepy import (
 logger = logging.getLogger(__name__)
 
 
+def _fill_timeline_gaps(
+    processed_beats: list[dict],
+    video_clips: list[VideoFileClip],
+    total_duration: float,
+    target_resolution: tuple[int, int],
+) -> list[VideoFileClip]:
+    """Fill gaps in the timeline to ensure continuous video coverage.
+    
+    This function identifies gaps between beats and extends adjacent clips to fill them,
+    ensuring there's always something on screen.
+    
+    Args:
+        processed_beats: List of dicts with 'start', 'end', and 'clip' keys
+        video_clips: List of positioned video clips
+        total_duration: Total duration of the audio/video
+        target_resolution: Target resolution for any generated filler clips
+        
+    Returns:
+        List of video clips with gaps filled
+    """
+    if not processed_beats:
+        return video_clips
+    
+    # Sort by start time
+    processed_beats = sorted(processed_beats, key=lambda b: b["start"])
+    filled_clips = []
+    
+    # Check if we need a clip at the very beginning (before first beat)
+    first_beat = processed_beats[0]
+    if first_beat["start"] > 0.01:  # Small threshold for floating point
+        logger.info(f"Gap detected at start: 0.0s - {first_beat['start']:.2f}s")
+        # Extend the first clip to start at 0
+        gap_duration = first_beat["start"]
+        first_clip = first_beat["clip"]
+        
+        # Create an extended version that starts at 0
+        extended_clip = first_clip.with_start(0).with_duration(
+            first_beat["end"] + gap_duration
+        )
+        filled_clips.append(extended_clip)
+    else:
+        # No gap at start, use original clip
+        filled_clips.append(first_beat["clip"])
+    
+    # Check for gaps between consecutive beats
+    for i in range(len(processed_beats) - 1):
+        current_beat = processed_beats[i]
+        next_beat = processed_beats[i + 1]
+        
+        gap_start = current_beat["end"]
+        gap_end = next_beat["start"]
+        gap_duration = gap_end - gap_start
+        
+        if gap_duration > 0.01:  # Small threshold for floating point
+            logger.info(f"Gap detected: {gap_start:.2f}s - {gap_end:.2f}s (duration: {gap_duration:.2f}s)")
+            
+            # Extend the current clip to fill the gap
+            current_clip = current_beat["clip"]
+            
+            # Get the original source clip and loop it if needed
+            try:
+                # Create a filler by extending the current clip
+                extended_duration = gap_duration
+                filler_clip = current_clip.with_start(gap_start).with_duration(extended_duration)
+                filled_clips.append(filler_clip)
+                logger.info(f"  Filled gap by extending previous clip")
+            except Exception as e:
+                logger.warning(f"  Could not fill gap: {e}")
+        
+        # Add the next beat's clip
+        if i + 1 < len(processed_beats):
+            filled_clips.append(next_beat["clip"])
+    
+    # Check if we need a clip at the very end (after last beat)
+    last_beat = processed_beats[-1]
+    if last_beat["end"] < total_duration - 0.01:  # Small threshold
+        gap_duration = total_duration - last_beat["end"]
+        logger.info(f"Gap detected at end: {last_beat['end']:.2f}s - {total_duration:.2f}s")
+        
+        # Extend the last clip to the end
+        try:
+            last_clip = last_beat["clip"]
+            extended_clip = last_clip.with_start(last_beat["end"]).with_duration(gap_duration)
+            filled_clips.append(extended_clip)
+            logger.info(f"  Filled end gap by extending last clip")
+        except Exception as e:
+            logger.warning(f"  Could not fill end gap: {e}")
+    
+    logger.info(f"Timeline coverage: {len(filled_clips)} clips covering {total_duration:.2f}s")
+    return filled_clips
+
+
 class VideoClip:
     """Represents a video clip segment."""
 
@@ -23,7 +115,7 @@ class VideoClip:
         start_time: float,
         end_time: float,
         duration: float,
-        timestamp_hint: float | None = None,
+        timestamp_hint: Optional[float] = None,
     ):
         """Initialize a video clip.
         
@@ -44,7 +136,7 @@ class VideoClip:
 def extract_clip_segment(
     video_path: Path,
     duration: float,
-    timestamp_hint: float | None = None,
+    timestamp_hint: Optional[float] = None,
     target_resolution: tuple[int, int] = (1920, 1080),
 ) -> VideoFileClip:
     """Extract a segment from a video file.
@@ -97,6 +189,11 @@ def create_final_video(
 ) -> Path:
     """Create the final video by compositing clips according to the storyboard.
     
+    This ensures perfect synchronization between audio beats and visual clips by:
+    1. Positioning each clip at its exact beat timestamp
+    2. Filling any gaps between beats with extended clips
+    3. Ensuring the video duration matches the audio duration exactly
+    
     Args:
         audio_path: Path to the voiceover audio file
         storyboard_data: Parsed storyboard.json data
@@ -108,14 +205,22 @@ def create_final_video(
     Returns:
         Path to the created video file
     """
-    logger.info("Creating final video composition")
+    logger.info("Creating final video composition with perfect audio sync")
     
     beats = storyboard_data.get("beats", [])
     if not beats:
         raise ValueError("No beats found in storyboard")
     
-    # Collect all video clips in timeline order
+    # Load audio first to get total duration
+    audio = AudioFileClip(str(audio_path))
+    total_audio_duration = audio.duration
+    
+    # Sort beats by start time to ensure proper timeline
+    beats = sorted(beats, key=lambda b: b.get("start", 0))
+    
+    # Collect all video clips with their exact timeline positions
     video_clips: list[VideoFileClip] = []
+    processed_beats = []
     
     for beat in beats:
         start_time = beat.get("start")
@@ -153,13 +258,20 @@ def create_final_video(
                 target_resolution,
             )
             
-            # Set the start time for this clip in the final video
-            clip = clip.with_start(start_time)
+            # CRITICAL: Set the exact start time for this clip in the final video timeline
+            # This ensures the clip appears at the exact moment the audio beat starts
+            clip = clip.with_start(start_time).with_duration(duration)
             video_clips.append(clip)
+            
+            processed_beats.append({
+                "start": start_time,
+                "end": end_time,
+                "clip": clip,
+            })
             
             logger.info(
                 f"Added clip for beat {beat.get('beat_id')}: "
-                f"{start_time:.2f}s-{end_time:.2f}s from {video_id}"
+                f"{start_time:.2f}s-{end_time:.2f}s (duration: {duration:.2f}s) from {video_id}"
             )
             
         except Exception as e:
@@ -169,14 +281,22 @@ def create_final_video(
     if not video_clips:
         raise ValueError("No video clips could be created from the storyboard")
     
-    # Create composite video
-    logger.info(f"Compositing {len(video_clips)} clips")
-    final_video = CompositeVideoClip(video_clips)
+    # Fill gaps in the timeline to ensure complete coverage
+    logger.info("Checking for gaps in timeline and filling them...")
+    filled_clips = _fill_timeline_gaps(
+        processed_beats, 
+        video_clips, 
+        total_audio_duration, 
+        target_resolution
+    )
     
-    # Load and attach the audio
-    audio = AudioFileClip(str(audio_path))
+    # Create composite video with all clips positioned at their exact timestamps
+    logger.info(f"Compositing {len(filled_clips)} clips with precise timing")
+    final_video = CompositeVideoClip(filled_clips, size=target_resolution)
+    
+    # Attach the audio and set exact duration
     final_video = final_video.with_audio(audio)
-    final_video = final_video.with_duration(audio.duration)
+    final_video = final_video.with_duration(total_audio_duration)
     
     # Write the final video
     logger.info(f"Writing final video to {output_path}")
@@ -203,9 +323,9 @@ def create_final_video(
 
 
 def create_video_from_smart_clips(
-    audio_path: str | Path,
+    audio_path: Union[str, Path],
     clips: list[dict],
-    output_path: str | Path,
+    output_path: Union[str, Path],
     target_resolution: tuple[int, int] = (1920, 1080),
     fps: int = 30,
 ) -> Path:
@@ -230,13 +350,17 @@ def create_video_from_smart_clips(
     audio_path = Path(audio_path)
     output_path = Path(output_path)
     
-    logger.info(f"Creating video from {len(clips)} smart clips")
+    logger.info(f"Creating video from {len(clips)} smart clips with perfect sync")
     
-    # Load audio
+    # Load audio to get total duration
     audio = AudioFileClip(str(audio_path))
     total_duration = audio.duration
     
+    # Sort clips by beat start time to ensure timeline order
+    clips = sorted(clips, key=lambda c: c["beat"].start_time)
+    
     video_clips: list[VideoFileClip] = []
+    processed_beats = []
     
     for clip_data in clips:
         video_path = clip_data["video_path"]
@@ -244,7 +368,7 @@ def create_video_from_smart_clips(
         source_end = clip_data.get("end_time")
         beat = clip_data["beat"]
         
-        # Beat timing in final video
+        # Beat timing in final video (audio timeline)
         beat_start = beat.start_time
         beat_end = beat.end_time
         beat_duration = beat_end - beat_start
@@ -254,9 +378,10 @@ def create_video_from_smart_clips(
             
             # Validate timestamps
             if source_start >= video.duration:
+                logger.warning(f"Source start {source_start}s >= video duration {video.duration}s, resetting to 0")
                 source_start = 0
             
-            # Calculate desired clip length
+            # Calculate desired clip length from source video
             if source_end is None or source_end <= source_start or source_end > video.duration:
                 # Use beat duration as the desired length
                 source_end = min(source_start + beat_duration, video.duration)
@@ -268,14 +393,14 @@ def create_video_from_smart_clips(
             # Extract the specific segment from source video
             clip = video.subclipped(source_start, source_end)
             
-            # Resize to horizontal HD (MoviePy 2.x takes tuple directly)
+            # Resize to target resolution (MoviePy 2.x takes tuple directly)
             target_width, target_height = target_resolution
             clip = clip.resized((target_width, target_height))
             
             # Get the actual clip duration after extraction
             actual_clip_duration = clip.duration
             
-            # Adjust duration if needed to match beat
+            # Adjust duration if needed to match beat exactly
             if actual_clip_duration < beat_duration:
                 # Loop the clip if it's too short
                 loops_needed = int(beat_duration / actual_clip_duration) + 1
@@ -291,10 +416,21 @@ def create_video_from_smart_clips(
                 logger.warning(f"Clip too short ({clip.duration}s), skipping")
                 continue
             
-            # Don't set start time - we'll concatenate sequentially
+            # CRITICAL FIX: Position clip at exact beat timestamp in audio timeline
+            # NOT sequential concatenation - use the beat's actual start time
+            clip = clip.with_start(beat_start).with_duration(beat_duration)
             video_clips.append(clip)
             
-            logger.info(f"Added clip at {beat_start:.2f}s-{beat_end:.2f}s from {video_path}")
+            processed_beats.append({
+                "start": beat_start,
+                "end": beat_end,
+                "clip": clip,
+            })
+            
+            logger.info(
+                f"Added clip at audio timeline {beat_start:.2f}s-{beat_end:.2f}s "
+                f"(extracted {source_start:.2f}s-{source_end:.2f}s from {video_path.name})"
+            )
             
         except Exception as e:
             logger.error(f"Failed to process clip {video_path}: {e}")
@@ -303,26 +439,22 @@ def create_video_from_smart_clips(
     if not video_clips:
         raise ValueError("No video clips could be created")
     
-    # Concatenate all clips sequentially with no gaps
-    logger.info(f"Concatenating {len(video_clips)} clips sequentially")
-    final_video = concatenate_videoclips(video_clips, method="compose")
+    # Fill gaps in the timeline to ensure complete coverage
+    logger.info("Checking for gaps in timeline and filling them...")
+    filled_clips = _fill_timeline_gaps(
+        processed_beats,
+        video_clips,
+        total_duration,
+        target_resolution
+    )
     
-    # Ensure video matches audio duration exactly
-    if final_video.duration < total_duration:
-        # Extend by looping the last clip
-        shortfall = total_duration - final_video.duration
-        logger.warning(f"Video {shortfall:.2f}s shorter than audio - looping last clip")
-        if video_clips:
-            last_clip = video_clips[-1]
-            loops_needed = int(shortfall / last_clip.duration) + 1
-            extension = concatenate_videoclips([last_clip] * loops_needed)
-            extension = extension.subclipped(0, shortfall)
-            final_video = concatenate_videoclips([final_video, extension])
-    elif final_video.duration > total_duration:
-        final_video = final_video.subclipped(0, total_duration)
+    # Create composite video with all clips positioned at their exact timestamps
+    logger.info(f"Compositing {len(filled_clips)} clips at precise timestamps")
+    final_video = CompositeVideoClip(filled_clips, size=target_resolution)
     
-    # Attach audio
+    # Attach audio and set exact duration
     final_video = final_video.with_audio(audio)
+    final_video = final_video.with_duration(total_duration)
     
     # Write output
     logger.info(f"Writing final video to {output_path}")

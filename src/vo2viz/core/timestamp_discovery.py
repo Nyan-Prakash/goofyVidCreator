@@ -14,6 +14,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from typing import Union
 
 logger = logging.getLogger(__name__)
 
@@ -31,7 +32,7 @@ class AutomaticTimestampDiscoverer:
             logger.warning("Face cascade not loaded - face detection will be disabled")
 
     def find_meme_money_shot(
-        self, video_path: str | Path, meme_type: str = "general"
+        self, video_path: Union[str, Path], meme_type: str = "general"
     ) -> dict[str, float | str]:
         """Analyze video to find the "money shot" - the best moment.
 
@@ -294,7 +295,7 @@ class AutomaticTimestampDiscoverer:
         }
 
     def find_best_segment_in_range(
-        self, video_path: str | Path, start_time: float, end_time: float, target_duration: float = 3.0
+        self, video_path: Union[str, Path], start_time: float, end_time: float, target_duration: float = 3.0
     ) -> dict[str, float | str]:
         """Find the best segment within a specific time range.
 

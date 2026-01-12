@@ -8,6 +8,7 @@ from pathlib import Path
 from vo2viz.models.beat import Beat
 from vo2viz.models.candidate import BeatCandidates
 from vo2viz.models.config import PipelineConfig
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +28,7 @@ def export_storyboard_csv(
     beats: list[Beat],
     candidates_by_beat: dict[str, BeatCandidates],
     config: PipelineConfig,
-    output_path: Path | None = None,
+    output_path: Optional[Path] = None,
 ) -> str:
     """Export storyboard as CSV for spreadsheet workflows.
 
@@ -146,7 +147,7 @@ def export_storyboard_csv(
 def export_candidates_csv(
     beats: list[Beat],
     candidates_by_beat: dict[str, BeatCandidates],
-    output_path: Path | None = None,
+    output_path: Optional[Path] = None,
 ) -> str:
     """Export all candidates as a detailed CSV.
 

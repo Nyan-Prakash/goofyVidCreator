@@ -7,6 +7,7 @@ import logging
 from pathlib import Path
 
 from vo2viz.models.transcript import Segment, Transcript, Word
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +29,7 @@ def _get_cache_path(audio_path: Path, cache_dir: Path, model: str) -> Path:
     return cache_dir / f"transcript_{file_hash}_{model}.json"
 
 
-def _load_cached_transcript(cache_path: Path) -> Transcript | None:
+def _load_cached_transcript(cache_path: Path) -> Optional[Transcript]:
     """Load transcript from cache if it exists."""
     if cache_path.exists():
         try:
@@ -53,8 +54,8 @@ def _save_transcript_cache(transcript: Transcript, cache_path: Path) -> None:
 def transcribe_audio(
     audio_path: Path,
     model_size: str = "medium",
-    language: str | None = None,
-    cache_dir: Path | None = None,
+    language: Optional[str] = None,
+    cache_dir: Optional[Path] = None,
 ) -> Transcript:
     """Transcribe audio file using Whisper with word-level timestamps.
 

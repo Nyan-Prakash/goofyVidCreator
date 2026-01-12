@@ -6,6 +6,7 @@ import re
 from vo2viz.models.beat import Beat
 from vo2viz.models.config import BeatConfig
 from vo2viz.models.transcript import Transcript, Word
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -77,8 +78,8 @@ def _create_beat(beat_id: str, words: list[Word]) -> Beat:
 
 def segment_into_beats(
     transcript: Transcript,
-    config: BeatConfig | None = None,
-    audio_path: str | None = None,
+    config: Optional[BeatConfig] = None,
+    audio_path: Optional[str] = None,
 ) -> list[Beat]:
     """Segment a transcript into beats with target durations.
 

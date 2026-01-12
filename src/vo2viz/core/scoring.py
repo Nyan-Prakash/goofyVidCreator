@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from vo2viz.models.beat import Beat, CutawayStyle
 from vo2viz.models.candidate import ScoreBreakdown, VideoCandidate
 from vo2viz.models.config import ScoringConfig
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +19,8 @@ def _calculate_relevance_score(
 ) -> float:
     """Calculate relevance score based on keyword matching.
 
-    Matches against title and description.
+    Matches against title and description. Prioritizes literal/exact matches
+    and penalizes generic compilations or reaction videos.
     """
     if not keywords:
         return 0.5  # Neutral if no keywords
@@ -27,7 +29,8 @@ def _calculate_relevance_score(
     keywords_lower = {kw.lower() for kw in keywords}
 
     # Check title
-    title_words = set(re.findall(r"\b\w+\b", candidate.title.lower()))
+    title_lower = candidate.title.lower()
+    title_words = set(re.findall(r"\b\w+\b", title_lower))
     title_matches = len(title_words & keywords_lower)
 
     # Check description (first 500 chars)
@@ -35,51 +38,88 @@ def _calculate_relevance_score(
     desc_words = set(re.findall(r"\b\w+\b", desc_text))
     desc_matches = len(desc_words & keywords_lower)
 
+    # BONUS: Exact phrase match in title (literal clips)
+    exact_bonus = 0.0
+    for keyword in keywords_lower:
+        if len(keyword) > 3 and keyword in title_lower:
+            exact_bonus += 0.15  # Boost for exact matches
+
+    # PENALTY: Non-literal content (compilations, reactions, etc.)
+    non_literal_keywords = [
+        "compilation", "reaction", "reactions", "reacting to",
+        "top 10", "best of", "moments", "explained", "analysis",
+        "review", "breakdown", "commentary", "all", "every"
+    ]
+    
+    penalty = 0.0
+    for bad_kw in non_literal_keywords:
+        if bad_kw in title_lower:
+            penalty += 0.20  # Heavy penalty for non-literal content
+    
     # Weight title matches higher
     total_matches = title_matches * 2 + desc_matches
     max_possible = len(keywords) * 3  # 2 for title + 1 for desc
 
-    score = min(total_matches / max(max_possible, 1), 1.0)
-    return score
+    base_score = min(total_matches / max(max_possible, 1), 1.0)
+    final_score = base_score + exact_bonus - penalty
+    
+    return max(0.0, min(final_score, 1.0))
 
 
 def _calculate_quality_score(candidate: VideoCandidate) -> float:
     """Calculate quality score based on view count.
 
-    Uses logarithmic scaling to avoid over-weighting viral videos.
+    Uses aggressive logarithmic scaling to prevent viral classics (100M+ views)
+    from dominating over more relevant clips with 100K-1M views.
     """
     if candidate.view_count <= 0:
         return 0.3  # Baseline for unknown
 
-    # Log scale: 1K views = 0.5, 100K = 0.7, 1M = 0.85, 10M = 1.0
+    # Aggressive log scale to compress the range:
+    # 10K views = 0.40
+    # 100K views = 0.55
+    # 1M views = 0.70
+    # 10M views = 0.85
+    # 100M views = 1.0
     log_views = math.log10(max(candidate.view_count, 1))
 
-    # Scale: 3 (1K) to 7 (10M) -> 0.5 to 1.0
-    score = (log_views - 3) / 4
+    # Scale: 4 (10K) to 8 (100M) -> 0.4 to 1.0
+    score = (log_views - 4) / 4 * 0.6 + 0.4
     return max(0.0, min(score, 1.0))
 
 
 def _calculate_recency_score(candidate: VideoCandidate) -> float:
-    """Calculate recency score preferring videos 1-3 years old.
+    """Calculate recency score preferring videos from 2020+.
 
-    Very new videos might be untested, very old might be stale.
+    Heavily penalizes old viral classics (pre-2018) to avoid repetitive clips.
+    Modern clips (2020+) get highest scores.
     """
     if not candidate.published_at:
         return 0.5  # Neutral if unknown
 
     now = datetime.now(timezone.utc)
     age_days = (now - candidate.published_at).days
+    age_years = age_days / 365
 
-    # Sweet spot: 180-1095 days (6 months to 3 years)
-    if 180 <= age_days <= 1095:
+    # PRIORITY: Modern clips (0-2 years old) = BEST
+    if age_years <= 2:
         return 1.0
-    elif age_days < 180:
-        # New: ramp up from 0.6 to 1.0
-        return 0.6 + 0.4 * (age_days / 180)
+    
+    # GOOD: Recent clips (2-4 years) = GOOD
+    elif age_years <= 4:
+        return 0.85
+    
+    # OK: Somewhat recent (4-6 years, 2018-2020) = OK
+    elif age_years <= 6:
+        return 0.60
+    
+    # BAD: Old clips (6-10 years, 2014-2018) = PENALIZED
+    elif age_years <= 10:
+        return 0.30
+    
+    # VERY BAD: Ancient viral classics (10+ years, pre-2014) = HEAVILY PENALIZED
     else:
-        # Old: decay from 1.0 to 0.3 over 7 years
-        years_over = (age_days - 1095) / 365
-        return max(0.3, 1.0 - years_over * 0.1)
+        return 0.10  # Nearly eliminates Charlie Bit My Finger, old Oprah, etc.
 
 
 def _calculate_duration_fit_score(
@@ -88,24 +128,32 @@ def _calculate_duration_fit_score(
 ) -> float:
     """Calculate duration fit score.
 
-    Prefers videos that are easy to clip (30s-5min).
+    Prefers short, literal clips (10s-2min) over long compilations or full episodes.
+    Memes are typically 10-60 seconds, so prioritize those.
     """
     duration = candidate.duration_seconds
     if duration <= 0:
         return 0.5  # Neutral if unknown
 
-    min_dur = config.preferred_min_duration
-    max_dur = config.preferred_max_duration
-
-    if min_dur <= duration <= max_dur:
+    # OPTIMAL: 10-120 seconds (literal meme clips)
+    if 10 <= duration <= 120:
         return 1.0
-    elif duration < min_dur:
-        # Too short: penalize but not severely
-        return 0.5 + 0.5 * (duration / min_dur)
+    
+    # GOOD: 5-10 seconds or 2-5 minutes
+    elif 5 <= duration < 10 or 120 < duration <= 300:
+        return 0.75
+    
+    # OK: Under 5 seconds (might be too short)
+    elif duration < 5:
+        return 0.50
+    
+    # BAD: 5-10 minutes (likely compilation or full video)
+    elif 300 < duration <= 600:
+        return 0.30
+    
+    # VERY BAD: 10+ minutes (definitely compilation/episode)
     else:
-        # Too long: gentle decay
-        excess = (duration - max_dur) / max_dur
-        return max(0.3, 1.0 - excess * 0.3)
+        return 0.10
 
 
 def _calculate_timestamp_bonus(candidate: VideoCandidate) -> float:
@@ -353,7 +401,7 @@ def apply_diversity_constraints(
 def score_and_rank_candidates(
     candidates: list[VideoCandidate],
     beat: Beat,
-    config: ScoringConfig | None = None,
+    config: Optional[ScoringConfig] = None,
 ) -> list[VideoCandidate]:
     """Score and rank all candidates for a beat.
 
@@ -383,7 +431,7 @@ def score_and_rank_candidates(
 
 def penalize_adjacent_channel_repetition(
     current_candidates: list[VideoCandidate],
-    previous_top_candidate: VideoCandidate | None,
+    previous_top_candidate: Optional[VideoCandidate],
     penalty: float = 0.1,
 ) -> list[VideoCandidate]:
     """Penalize candidates if they're from same channel as previous beat's top pick.
