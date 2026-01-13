@@ -13,6 +13,7 @@ class App {
         this.player = null;
         this.clipEditor = null;
         this.beatTimeline = null;
+        this.alternativesPanel = null;
 
         this.init();
     }
@@ -34,6 +35,12 @@ class App {
             onSave: (data) => this.saveClip(data),
             onNext: () => this.nextBeat(),
             onPrev: () => this.prevBeat()
+        });
+
+        // Initialize alternatives panel
+        this.alternativesPanel = new AlternativesPanel({
+            projectId: () => this.projectId,
+            onClipSelect: (clipData) => this.switchClip(clipData)
         });
 
         // Setup UI events
@@ -315,6 +322,9 @@ class App {
         // Load into editor with beat timing info
         this.clipEditor.loadClip(clip, index, beatStart, beatEnd);
         this.beatTimeline.setCurrentIndex(index);
+
+        // Load into alternatives panel
+        this.alternativesPanel.loadBeat(index, clip);
     }
 
     nextBeat() {
@@ -346,6 +356,40 @@ class App {
 
         } catch (err) {
             console.error('Failed to save clip:', err);
+        }
+    }
+
+    async switchClip(clipData) {
+        try {
+            const beatIndex = this.currentBeatIndex;
+
+            // Update local state
+            this.clips[beatIndex].video_id = clipData.videoId;
+            this.clips[beatIndex].video_url = clipData.videoUrl;
+            this.clips[beatIndex].video_title = clipData.videoTitle;
+            this.clips[beatIndex].clip_start = clipData.clipStart;
+            this.clips[beatIndex].clip_end = clipData.clipEnd;
+            this.clips[beatIndex].confidence = clipData.confidence;
+            this.clips[beatIndex].why_it_fits = clipData.whyItFits;
+
+            // Save to server
+            await api.updateClip(this.projectId, beatIndex, {
+                clipStart: clipData.clipStart,
+                clipEnd: clipData.clipEnd,
+                videoId: clipData.videoId,
+                videoUrl: clipData.videoUrl,
+                videoTitle: clipData.videoTitle
+            });
+
+            // Reload current beat to show new clip
+            this.goToBeat(beatIndex);
+
+            // Update timeline to reflect new confidence
+            this.beatTimeline.markReviewed(beatIndex);
+
+        } catch (err) {
+            console.error('Failed to switch clip:', err);
+            alert('Error switching clip: ' + err.message);
         }
     }
 

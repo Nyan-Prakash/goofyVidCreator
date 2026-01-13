@@ -81,6 +81,10 @@ class BulkClipUpdate(BaseModel):
     clips: list[dict]
 
 
+class AlternativeSearchRequest(BaseModel):
+    search_query: Optional[str] = None  # Custom query, or use beat's query if None
+
+
 # Mount static files
 static_dir = Path(__file__).parent / "static"
 static_dir.mkdir(exist_ok=True)
@@ -404,12 +408,19 @@ async def update_clip(project_id: str, beat_index: int, update: ClipUpdate):
     clips[beat_index]["clip_start"] = update.clip_start
     clips[beat_index]["clip_end"] = update.clip_end
 
-    if update.video_id:
+    # If switching video (new video_id provided different from current)
+    if update.video_id and update.video_id != clips[beat_index].get("video_id"):
         clips[beat_index]["video_id"] = update.video_id
-    if update.video_url:
         clips[beat_index]["video_url"] = update.video_url
-    if update.video_title:
         clips[beat_index]["video_title"] = update.video_title
+        clips[beat_index]["confidence"] = 1.0  # User override = 100% confidence
+        clips[beat_index]["why_it_fits"] = "User selected alternative"
+    elif update.video_id:
+        # Same video, just update metadata if provided
+        if update.video_url:
+            clips[beat_index]["video_url"] = update.video_url
+        if update.video_title:
+            clips[beat_index]["video_title"] = update.video_title
 
     # Save back
     with open(clips_path, "w") as f:
@@ -427,6 +438,117 @@ async def update_all_clips(project_id: str, update: BulkClipUpdate):
         json.dump(update.clips, f, indent=2)
 
     return {"message": "All clips updated"}
+
+
+@app.post("/api/projects/{project_id}/clips/{beat_index}/search-alternatives")
+async def search_alternative_clips(
+    project_id: str,
+    beat_index: int,
+    request: AlternativeSearchRequest
+):
+    """Search for alternative clips for a specific beat using AI analysis."""
+    project_dir = PROJECTS_DIR / project_id
+    clips_path = project_dir / "clip_selections.json"
+
+    if not clips_path.exists():
+        raise HTTPException(status_code=404, detail="Clips not found. Run processing first.")
+
+    # Load clip selections to get beat info
+    with open(clips_path) as f:
+        clips = json.load(f)
+
+    if beat_index < 0 or beat_index >= len(clips):
+        raise HTTPException(status_code=404, detail="Invalid beat index")
+
+    clip = clips[beat_index]
+
+    try:
+        # Extract beat duration
+        required_duration = clip['beat_end'] - clip['beat_start']
+
+        # Determine search query
+        search_query = request.search_query or clip.get('primary_clip_query', clip['beat_text'])
+
+        # Initialize YouTube client and SmartClipMatcher
+        openai_key = os.environ.get("OPENAI_API_KEY")
+        youtube_key = os.environ.get("YOUTUBE_API_KEY", "")
+
+        if not openai_key:
+            raise HTTPException(status_code=500, detail="OPENAI_API_KEY not configured")
+
+        from vo2viz.clients.youtube_client import YouTubeClient
+        from vo2viz.ai.smart_segmenter import SmartClipMatcher, SmartBeat
+
+        youtube_client = YouTubeClient(api_key=youtube_key)
+        clip_matcher = SmartClipMatcher(api_key=openai_key)
+
+        # Search YouTube
+        search_results = youtube_client.search(search_query, max_results=10)
+
+        if not search_results:
+            return {"alternatives": [], "search_query": search_query}
+
+        # Create temporary SmartBeat object for AI analysis
+        beat = SmartBeat(
+            text=clip['beat_text'],
+            start=clip['beat_start'],
+            end=clip['beat_end'],
+            words=clip.get('words', []),
+            beat_type=clip.get('beat_type', 'statement'),
+            energy_level=clip.get('energy_level', 'medium'),
+            primary_clip=clip.get('primary_clip', {}),
+            alternative_clips=clip.get('alternative_clips', [])
+        )
+
+        # Analyze each search result with AI
+        alternatives = []
+        for result in search_results[:10]:  # Analyze top 10 results
+            try:
+                # Call AI to find best timestamp in this video
+                analysis = clip_matcher.find_best_clip(beat, [result], required_duration)
+
+                # Format response
+                alternatives.append({
+                    "video_id": analysis.get("video_id", result.get("video_id")),
+                    "video_title": result.get("title", "Unknown"),
+                    "video_url": f"https://www.youtube.com/watch?v={result.get('video_id')}",
+                    "thumbnail_url": f"https://i.ytimg.com/vi/{result.get('video_id')}/mqdefault.jpg",
+                    "clip_start": analysis.get("clip_start", 0),
+                    "clip_end": analysis.get("clip_end", required_duration),
+                    "confidence": analysis.get("confidence", 0.5),
+                    "why_it_fits": analysis.get("why_it_fits", ""),
+                    "view_count": result.get("view_count", 0),
+                    "duration": result.get("duration", 0)
+                })
+            except Exception as e:
+                # If AI analysis fails for this video, include it with default values
+                print(f"Failed to analyze video {result.get('video_id')}: {e}")
+                alternatives.append({
+                    "video_id": result.get("video_id"),
+                    "video_title": result.get("title", "Unknown"),
+                    "video_url": f"https://www.youtube.com/watch?v={result.get('video_id')}",
+                    "thumbnail_url": f"https://i.ytimg.com/vi/{result.get('video_id')}/mqdefault.jpg",
+                    "clip_start": 0,
+                    "clip_end": required_duration,
+                    "confidence": 0.3,
+                    "why_it_fits": "Unable to analyze (AI error)",
+                    "view_count": result.get("view_count", 0),
+                    "duration": result.get("duration", 0)
+                })
+
+        # Sort by confidence (descending) and return top 5
+        alternatives.sort(key=lambda x: x["confidence"], reverse=True)
+
+        return {
+            "alternatives": alternatives[:5],
+            "search_query": search_query
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"Error searching alternatives: {e}")
+        raise HTTPException(status_code=500, detail=f"Error searching alternatives: {str(e)}")
 
 
 # ============== Rendering ==============

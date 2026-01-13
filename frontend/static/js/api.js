@@ -128,6 +128,29 @@ const api = {
     },
 
     /**
+     * Search for alternative clips for a beat
+     */
+    async searchAlternativeClips(projectId, beatIndex, customQuery = null) {
+        const response = await fetch(
+            `${API_BASE}/projects/${projectId}/clips/${beatIndex}/search-alternatives`,
+            {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    search_query: customQuery
+                })
+            }
+        );
+
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.detail || 'Failed to search alternatives');
+        }
+
+        return response.json();
+    },
+
+    /**
      * Bulk update all clips
      */
     async updateAllClips(projectId, clips) {

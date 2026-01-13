@@ -205,8 +205,27 @@
                             </div>
                         </div>
 
-                        <h3 class="font-semibold mt-6 mb-4">Alternatives</h3>
-                        <div id="alternatives-list" class="space-y-2">
+                        <h3 class="font-semibold mt-6 mb-4">Find Alternative Clip</h3>
+
+                        <!-- Search Form -->
+                        <div class="mb-4">
+                            <label class="block text-sm text-gray-400 mb-2">Search Query</label>
+                            <input
+                                type="text"
+                                id="alt-search-input"
+                                placeholder="e.g., funny cat reaction"
+                                class="w-full bg-gray-700 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none mb-2"
+                            />
+                            <button
+                                id="btn-search-alternatives"
+                                class="w-full bg-purple-600 hover:bg-purple-700 py-2 px-4 rounded text-sm font-medium transition-colors"
+                            >
+                                Search Alternatives
+                            </button>
+                        </div>
+
+                        <!-- Results Container -->
+                        <div id="alternatives-list" class="space-y-3 max-h-[50vh] overflow-y-auto">
                             <!-- Filled by JS -->
                         </div>
                     </div>
@@ -258,6 +277,7 @@
     <script src="/static/js/components/video-player.js"></script>
     <script src="/static/js/components/clip-editor.js"></script>
     <script src="/static/js/components/beat-timeline.js"></script>
+    <script src="/static/js/components/alternatives-panel.js"></script>
     <script src="/static/js/app.js"></script>
 </body>
 </html>
